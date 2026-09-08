@@ -29,7 +29,7 @@ hero:
 about:
   badge: "Ingeniería de Software & Negocios"
   title: "Sistemas sin Intermediarios"
-  description: "El futuro de un negocio esta estrictamente relacionado con el sistema informático que lo respalda. Por eso, la comunicación es directa con contadores, financieros, gerentes y usuarios sin burocracia."
+  description: "La estabilidad de un negocio esta estrictamente relacionado con el sistema informático que lo respalda. No es algo que se pueda ignorar. Por eso, la comunicación es directa con contadores, financieros, gerentes y usuarios sin burocracia."
   metrics:
     - value: "+9 Años"
       label: "En Producción"
