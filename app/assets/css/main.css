@@ -19,6 +19,8 @@
 }
 
 .dark {
+    /* --ui-bg: black; */
+
   ::selection {
     color: #ffffff;
     background-color: #474747;

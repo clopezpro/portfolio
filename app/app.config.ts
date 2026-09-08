@@ -12,7 +12,7 @@ export default defineAppConfig({
   ui: {
     colors: {
       primary: 'green',
-      neutral: 'mist'
+      neutral: 'zinc'
     },
     pageHero: {
       slots: {
