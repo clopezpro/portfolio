@@ -46,7 +46,11 @@ const [{ data: navigation }, { data: files }] = await Promise.all([
 </script>
 
 <template>
-  <UApp>
+  <UApp class="relative isolate">
+    <ClientOnly>
+      <Plum />
+    </ClientOnly>
+
     <NuxtLayout>
       <UMain class="relative">
         <NuxtPage />
