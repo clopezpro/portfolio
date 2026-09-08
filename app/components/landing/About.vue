@@ -12,11 +12,11 @@ defineProps<{
     <div class="space-y-3 mb-8 text-left ">
       <div
 
-        class="border border-accented w-fit p-2 rounded-4xl gap-1.5 flex items-center text-2xl font-medium px-3 py-1"
+        class="border border-accented w-fit p-2 rounded-4xl gap-1.5 flex items-center lg:text-xl text-sm font-medium px-3 py-1"
       >
         <UIcon
           name="i-lucide-binary"
-          class="size-8 text-primary"
+          class="md:size-8 size-4 text-primary"
         />
         {{ page.about.badge }}
       </div>
