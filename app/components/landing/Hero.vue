@@ -103,7 +103,7 @@ defineProps<{
       >
         <div
           v-if="page.hero.links"
-          class="flex items-center gap-2"
+          class="flex flex-wrap items-center justify-center gap-2"
         >
           <UButton v-bind="page.hero.links[0]" />
           <UButton
@@ -126,6 +126,19 @@ defineProps<{
               </span>
             </template>
           </UButton>
+          <UButton
+            v-if="page.hero.links[1]"
+            v-bind="page.hero.links[1]"
+          />
+          <UButton
+            v-else
+            label="Explorar portafolio"
+            to="/projects"
+            color="primary"
+            variant="subtle"
+            icon="i-lucide-arrow-up-right"
+            trailing
+          />
         </div>
       </Motion>
 

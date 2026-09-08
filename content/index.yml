@@ -1,8 +1,8 @@
 seo:
-  title: "Christian López | Desarrollador de Sistemas y Proveedor Autorizado SRI (RUC 0931048003001) - Ecuador"
-  description: "Desarrollador de sistemas empresariales, software contable y facturación electrónica en Ecuador. Proveedor autorizado SRI (RUC 0931048003001, Res. No. NAC-DGERCGC26-00000027). Creador y titular del sistema Facturador."
+  title: "Christian López | Software & Facturación SRI"
+  description: "Desarrollo de software contable y facturación electrónica en Ecuador. (RUC 0931048003001, Res. No. NAC-DGERCGC26-00000027)"
 title: "Hola, soy Christian López, desarrollador de software "
-description: "Con más de 9 años de experiencia en desarrollo de sistemas contables fullstack vía Nuxt, TypeScript, PHP y entornos Linux."
+description: "Con más de 9 años de experiencia en desarrollo de software contable fullstack vía Nuxt, TypeScript, PHP y entornos Linux."
 hero:
   links:
     - label: "Perfil DEV"
@@ -10,6 +10,12 @@ hero:
       icon: "i-lucide-github"
       target: "_blank"
       color: "neutral"
+    - label: "Explorar portafolio"
+      to: "/projects"
+      icon: "i-lucide-arrow-up-right"
+      trailing: true
+      color: "primary"
+      variant: "subtle"
   images:
     - src: /hero/OG IMG facturador.webp
       alt: Facturador Plus
