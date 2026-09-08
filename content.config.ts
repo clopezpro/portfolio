@@ -44,7 +44,20 @@ export default defineContentConfig({
           links: z.array(createButtonSchema()),
           images: z.array(createImageSchema())
         }),
-        about: createBaseSchema(),
+        about: createBaseSchema().extend({
+          badge: z.string().optional(),
+          metrics: z.array(z.object({
+            value: z.string(),
+            label: z.string(),
+            description: z.string().optional()
+          })).optional(),
+          pillars: z.array(z.object({
+            title: z.string(),
+            description: z.string(),
+            icon: z.string().editor({ input: 'icon' }),
+            badge: z.string().optional()
+          })).optional()
+        }),
         experience: createBaseSchema().extend({
           items: z.array(z.object({
             date: z.date(),
