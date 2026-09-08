@@ -12,13 +12,13 @@ export default defineAppConfig({
   ui: {
     colors: {
       primary: 'green',
-      neutral: 'neutral'
+      neutral: 'mist'
     },
     pageHero: {
       slots: {
-        container: 'py-18 sm:py-24 lg:py-32',
-        title: 'mx-auto max-w-xl text-pretty text-3xl sm:text-4xl lg:text-5xl',
-        description: 'mt-2 text-md mx-auto max-w-2xl text-pretty sm:text-md text-muted'
+        container: 'py-8 sm:py-12 lg:py-16',
+        title: 'mx-auto max-w-3xl lg:max-w-4xl text-balance text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight',
+        description: 'mt-3 text-base sm:text-lg mx-auto max-w-2xl text-pretty text-muted leading-relaxed'
       }
     }
   },

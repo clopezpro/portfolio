@@ -4,8 +4,9 @@
 @source "../../../content/**/*";
 
 @theme static {
-  --font-sans: 'Public Sans', sans-serif;
-  --font-serif: 'Instrument Serif', serif;
+   --font-sans: 'Geist', sans-serif;
+   --font-serif: 'DM Sans', serif;
+   --font-weight-normal: 600;
 }
 
 :root {
