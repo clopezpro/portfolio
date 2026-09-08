@@ -84,6 +84,20 @@ provider:
       icon: "i-lucide-mail"
       to: "mailto:clopezpro@outlook.com?subject=Consulta%20Licencias%20Facturador%20SRI"
       color: "neutral"
+  features:
+    - label: "Código de Autoría Propia"
+      icon: "i-lucide-file-code"
+    - label: "Alta Disponibilidad"
+      icon: "i-lucide-server"
+    - label: "Escalabilidad Garantizada"
+      icon: "i-lucide-layers"
+    - label: "Encargado LOPDP"
+      icon: "i-lucide-shield-check"
+      title: "Como proveedor de un sistema ERP/facturación electrónica en Ecuador, mi figura principal bajo la Ley Orgánica de Protección de Datos Personales (LOPDP) es Encargado"
+    - label: "Acciones Auditables"
+      icon: "i-lucide-file-check"
+    - label: "Actualizaciones Continuas"
+      icon: "i-lucide-refresh-cw"
 
 clients:
   title: "Clientes (Freelance)"

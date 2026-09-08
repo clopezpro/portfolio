@@ -83,7 +83,12 @@ export default defineContentConfig({
           systemImage: z.string().optional(),
           description: z.string(),
           trustPoints: z.array(z.string()).optional(),
-          ctaLinks: z.array(createButtonSchema()).optional()
+          ctaLinks: z.array(createButtonSchema()).optional(),
+          features: z.array(z.object({
+            label: z.string(),
+            icon: z.string().editor({ input: 'icon' }),
+            title: z.string().optional()
+          })).optional()
         }).optional(),
         blog: createBaseSchema(),
         faq: createBaseSchema().extend({

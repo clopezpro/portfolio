@@ -38,27 +38,22 @@ defineProps<{
     </template>
 
     <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-      <div class="lg:col-span-5 flex flex-col items-center justify-center gap-2">
-        <div class="flex items-center gap-2 w-fit rounded-2xl p-2 border border-accented">
-          Código de Autoría Propia
-        </div>
-
-        <div class="flex items-center gap-2 w-fit rounded-2xl p-2 border border-accented">
-          Alta Disponibilidad
-        </div>
-        <div class="flex items-center gap-2 w-fit rounded-2xl p-2 border border-accented">
-          Escalabilidad Garantizada
-        </div>
+      <div
+        v-if="provider.features?.length"
+        class="lg:col-span-5 flex flex-col items-center justify-center gap-2"
+      >
         <div
-          title="Como proveedor de un sistema ERP/facturación electrónica en Ecuador, mi  figura principal bajo la Ley Orgánica de Protección de Datos Personales (LOPDP) es Encargado"
+          v-for="(feature, idx) in provider.features"
+          :key="idx"
+          :title="feature.title"
           class="flex items-center gap-2 w-fit rounded-2xl p-2 border border-accented"
         >
-          Encargado LOPDP
-        </div>
-        <div
-          class="flex items-center gap-2 w-fit rounded-2xl p-2 border border-accented"
-        >
-          Acciones Auditables
+          <UIcon
+            v-if="feature.icon"
+            :name="feature.icon"
+            class="size-5 text-primary shrink-0"
+          />
+          <span>{{ feature.label }}</span>
         </div>
       </div>
       <!-- Vitrina del Sistema Facturador -->
