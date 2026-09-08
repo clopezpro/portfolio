@@ -16,7 +16,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   site: {
     url: 'https://clopezpro.com',
-    name: 'Christian López | Desarrollador de Sistemas y Proveedor Autorizado SRI'
+    name: 'Dev Christian López'
   },
   content: {
     experimental: {

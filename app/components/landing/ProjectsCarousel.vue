@@ -22,7 +22,7 @@ const { data: projects } = await useAsyncData('landing-projects-carousel', () =>
           name="i-lucide-layout-grid"
           class="size-4"
         />
-        Portafolio de Sistemas y Proyectos
+        Portafolio de software y Proyectos
       </UBadge>
     </template>
 

@@ -170,9 +170,9 @@ watch(() => [size.width, size.height], () => {
   handleResize()
 })
 
-watch(() => route.path, () => {
+/* watch(() => route.path, () => {
   startFn()
-})
+}) */
 
 onUnmounted(() => {
   if (cleanupRaf) {

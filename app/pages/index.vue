@@ -10,16 +10,21 @@ if (!page.value) {
   })
 }
 
+const title = page.value?.seo?.title || page.value?.title
+const description = page.value?.seo?.description || page.value?.description
+
 useSeoMeta({
-  title: page.value?.seo.title || page.value?.title,
-  ogTitle: page.value?.seo.title || page.value?.title,
+  title,
+  ogTitle: title,
   titleTemplate: '%s',
-  description: page.value?.seo.description || page.value?.description,
-  ogImage: '/og_cl.png',
-  twitterImage: '/og_cl.png',
-  ogImageWidth: 1200,
-  ogImageHeight: 630,
-  ogImageType: 'image/png'
+  description,
+  ogDescription: description
+})
+
+defineOgImage('HomePreview', {
+  title: page.value?.title || 'Hola, soy Christian López, desarrollador de software',
+  description: page.value?.description || 'Con más de 9 años de experiencia en desarrollo de software contable fullstack vía Nuxt, TypeScript, PHP y entornos Linux.',
+  avatar: '/dark-profile.png'
 })
 
 useHead({
@@ -42,10 +47,10 @@ useHead({
             'taxID': '0931048003001',
             'identifier': '0931048003001',
             'url': 'https://clopezpro.com',
-            'jobTitle': 'Desarrollador de Sistemas y Proveedor Autorizado SRI',
-            'description': 'Desarrollador de sistemas empresariales, software contable y facturación electrónica en Ecuador bajo el RUC 0931048003001 según resolución No. NAC-DGERCGC26-00000027. Desarrollador y titular del sistema Facturador.',
+            'jobTitle': 'Desarrollador de software y Proveedor Autorizado SRI',
+            'description': 'Desarrollador de software empresariales, software contable y facturación electrónica en Ecuador bajo el RUC 0931048003001 según resolución No. NAC-DGERCGC26-00000027. Desarrollador y titular del sistema Facturador.',
             'knowsAbout': [
-              'Desarrollo de Sistemas Empresariales',
+              'Desarrollo de software Empresariales',
               'Sistemas ERP y Software Contable',
               'Facturación Electrónica SRI Ecuador',
               'Servicios Web SRI',

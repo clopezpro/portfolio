@@ -56,8 +56,9 @@ defineProps<{
             fill="#00DC82"
           />
         </svg>
-        <div class="h-px flex-1 bg-border" />
-        <span class="text-xl text-dimmed">ui.nuxt.com</span>
+        <span class="text-xl font-medium text-white">Dev Christian López</span>
+        <div class="h-px flex-1 bg-neutral-800" />
+        <span class="text-xl text-neutral-400">clopezpro.com</span>
       </div>
     </div>
   </div>

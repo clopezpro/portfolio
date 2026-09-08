@@ -23,6 +23,7 @@ useHead({
 
 useSeoMeta({
   titleTemplate: '%s | Christian López',
+  ogSiteName: 'Dev Christian López',
   twitterCard: 'summary_large_image'
 })
 
