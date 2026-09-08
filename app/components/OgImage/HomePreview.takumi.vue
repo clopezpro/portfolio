@@ -54,8 +54,14 @@ withDefaults(defineProps<Props>(), {
 
     <!-- Top Navigation Pill -->
     <div
-      class="flex items-center gap-7 px-7 py-2.5 rounded-full border border-neutral-800 bg-neutral-900/90 text-[19px]"
+      class="flex items-center gap-6 px-6 py-2.5 rounded-full border border-neutral-800 bg-neutral-900/90 text-[19px]"
     >
+      <!-- Logo Mark <L -->
+      <svg class="size-6 rounded-md" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="124" fill="#0b1120" stroke="#00DC82" stroke-width="12" />
+        <path d="M 213 155 L 118 256 L 213 357" fill="none" stroke="#F8FAFC" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 288 155 L 288 357 L 394 357" fill="none" stroke="#00DC82" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
       <span class="text-white font-semibold">Inicio</span>
       <span class="text-neutral-400 font-normal">Proyectos</span>
       <span class="text-neutral-400 font-normal">Blog</span>

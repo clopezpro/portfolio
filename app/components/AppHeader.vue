@@ -18,6 +18,20 @@ defineProps<{
         linkLeadingIcon: 'hidden'
       }"
     >
+      <template #list-leading>
+        <NuxtLink
+          to="/"
+          class="flex items-center pl-1 pr-1 py-0.5 rounded-full hover:opacity-80 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          aria-label="Ir al inicio"
+        >
+          <img
+            src="/favicon.svg"
+            alt="Logo Christian López"
+            class="size-6 rounded-md shadow-xs"
+          />
+        </NuxtLink>
+      </template>
+
       <template #list-trailing>
         <ColorModeButton />
       </template>
