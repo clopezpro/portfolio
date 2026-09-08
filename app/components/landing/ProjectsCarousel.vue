@@ -46,8 +46,8 @@ const { data: projects } = await useAsyncData('landing-projects-carousel', () =>
         v-slot="{ item: project }"
         :items="projects"
         loop
-        drag-free
-        :auto-scroll="{ speed: 0.8, stopOnMouseEnter: true, stopOnInteraction: false }"
+        dragFree
+        :autoScroll="{ speed: 0.8, stopOnMouseEnter: true, stopOnInteraction: false }"
         :ui="{
           viewport: 'overflow-hidden py-4',
           container: 'flex items-stretch',
