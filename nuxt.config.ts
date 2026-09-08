@@ -48,6 +48,14 @@ export default defineNuxtConfig({
     zeroRuntime: true
   },
   sitemap: {
-    zeroRuntime: true
+    zeroRuntime: true,
+    autoLastmod: true,
+    exclude: [
+      '/projects/SRI-Match',
+      '/projects/bilReader',
+      '/projects/sri-match',
+      '/projects/srimatch',
+      '/projects/bilreader'
+    ]
   }
 })

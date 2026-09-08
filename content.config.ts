@@ -1,4 +1,5 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
+import { defineSitemapSchema } from '@nuxtjs/sitemap/content'
 
 const createBaseSchema = () => z.object({
   title: z.string(),
@@ -125,7 +126,16 @@ export default defineContentConfig({
         date: z.date(),
         image: z.string().nonempty().editor({ input: 'media' }),
         author: createAuthorSchema(),
-        sitemap: z.boolean().optional()
+        sitemap: defineSitemapSchema({
+          z,
+          name: 'blog',
+          onUrl: (url, entry) => {
+            const blogEntry = entry as { date?: string | Date }
+            if (blogEntry.date) {
+              url.lastmod = new Date(blogEntry.date).toISOString()
+            }
+          }
+        })
       })
     }),
     pages: defineCollection({
