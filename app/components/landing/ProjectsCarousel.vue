@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { data: projects } = await useAsyncData('landing-projects-carousel', () =>
-  queryCollection('projects').all()
+  queryCollection('projects').order('date', 'DESC').all()
 )
 </script>
 
