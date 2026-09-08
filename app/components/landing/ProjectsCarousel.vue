@@ -28,7 +28,7 @@ const { data: projects } = await useAsyncData('landing-projects-carousel', () =>
 
     <template #title>
       <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-highlighted max-w-3xl mx-auto text-center">
-        Sistemas y Soluciones en Producción
+        Otros Sistemas y Soluciones en Producción
       </h2>
     </template>
 

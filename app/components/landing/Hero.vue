@@ -12,7 +12,7 @@ defineProps<{
   <UPageHero
     :ui="{
       headline: 'flex items-center justify-center',
-      title: 'text-shadow-md max-w-lg mx-auto',
+      title: 'text-shadow-md max-w-3xl lg:max-w-4xl mx-auto leading-tight sm:leading-snug',
       links: 'mt-4 flex-col justify-center items-center'
     }"
   >
@@ -34,7 +34,7 @@ defineProps<{
         }"
       >
         <UColorModeAvatar
-          class="size-18 ring ring-default ring-offset-3 ring-offset-bg"
+          class="size-20 ring ring-default ring-offset-3 ring-offset-bg"
           :light="global.picture?.light!"
           :dark="global.picture?.dark!"
           :alt="global.picture?.alt!"
@@ -111,7 +111,7 @@ defineProps<{
             variant="ghost"
             class="gap-2"
             :to="global.available ? global.meetingLink : ''"
-            :label="global.available ? 'Disponible para colaborar' : 'No disponible en este momento'"
+            :label="global.available ? 'Disponible' : 'No disponible en este momento'"
           >
             <template #leading>
               <span class="relative flex size-2">
