@@ -39,15 +39,22 @@ const { data: projects } = await useAsyncData('landing-projects-carousel', () =>
     </template>
 
     <div class="relative mt-8 -mx-4 sm:-mx-6 lg:-mx-8 overflow-hidden">
-      <UMarquee
-        pauseOnHover
-        class="py-4 [--duration:45s]"
+      <div class="pointer-events-none absolute inset-y-0 start-0 w-20 sm:w-36 lg:w-48 bg-gradient-to-r rtl:bg-gradient-to-l from-default via-default/70 to-transparent z-10" />
+      <div class="pointer-events-none absolute inset-y-0 end-0 w-20 sm:w-36 lg:w-48 bg-gradient-to-l rtl:bg-gradient-to-r from-default via-default/70 to-transparent z-10" />
+
+      <UCarousel
+        v-slot="{ item: project }"
+        :items="projects"
+        loop
+        drag-free
+        :auto-scroll="{ speed: 0.8, stopOnMouseEnter: true, stopOnInteraction: false }"
+        :ui="{
+          viewport: 'overflow-hidden py-4',
+          container: 'flex items-stretch',
+          item: 'basis-auto shrink-0 px-3'
+        }"
       >
-        <div
-          v-for="project in projects"
-          :key="project.title"
-          class="mx-3 w-72 sm:w-84 shrink-0 group"
-        >
+        <div class="w-72 sm:w-84 shrink-0 group h-full">
           <UCard
             class="h-full ring-1 ring-default/15 hover:ring-primary/40 transition-all duration-300 bg-default/5 hover:bg-default/10 overflow-hidden flex flex-col"
             :ui="{
@@ -101,7 +108,7 @@ const { data: projects } = await useAsyncData('landing-projects-carousel', () =>
             </div>
           </UCard>
         </div>
-      </UMarquee>
+      </UCarousel>
     </div>
 
     <div class="mt-8 flex justify-center">
