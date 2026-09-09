@@ -41,9 +41,10 @@ useHead({
         '@context': 'https://schema.org',
         '@graph': [
           {
-            '@type': ['Person', 'ProfessionalService'],
+            '@type': 'Person',
             '@id': 'https://clopezpro.com/#person',
             'name': 'Christian López',
+            'legalName': 'Christian Manuel Lopez Camacho',
             'taxID': '0931048003001',
             'identifier': '0931048003001',
             'url': 'https://clopezpro.com',
@@ -61,6 +62,23 @@ useHead({
             ]
           },
           {
+            '@type': 'ProfessionalService',
+            '@id': 'https://clopezpro.com/#service',
+            'name': 'Christian López - Proveedor Facturación SRI',
+            'legalName': 'Christian Manuel Lopez Camacho',
+            'taxID': '0931048003001',
+            'identifier': '0931048003001',
+            'url': 'https://clopezpro.com',
+            'founder': {
+              '@id': 'https://clopezpro.com/#person'
+            },
+            'areaServed': {
+              '@type': 'Country',
+              'name': 'Ecuador'
+            },
+            'description': 'Servicios profesionales de desarrollo de software contable y facturación electrónica autorizada por el SRI en Ecuador bajo el RUC 0931048003001.'
+          },
+          {
             '@type': 'SoftwareApplication',
             '@id': 'https://facturador.clopezpro.com/#software',
             'name': 'Facturador',
@@ -70,7 +88,7 @@ useHead({
             'offers': {
               '@type': 'Offer',
               'seller': {
-                '@id': 'https://clopezpro.com/#person'
+                '@id': 'https://clopezpro.com/#service'
               },
               'description': 'Licencias de software para emisión de facturación electrónica directa y gestión contable autorizada ante el SRI.'
             }
