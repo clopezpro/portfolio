@@ -12,24 +12,24 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.129",
-    "@iconify-json/simple-icons": "^1.2.94",
-    "@nuxt/content": "^3.16.0",
-    "@nuxt/image": "^2.1.0",
-    "@nuxt/ui": "^4.11.0",
-    "@takumi-rs/core": "^2.13.7",
+    "@iconify-json/lucide": "^1.2.163",
+    "@iconify-json/simple-icons": "^1.2.105",
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/image": "^2.2.1",
+    "@nuxt/ui": "^4.13.1",
+    "@takumi-rs/core": "^2.22.1",
     "@vueuse/nuxt": "^14.4.0",
-    "motion-v": "^2.4.2",
-    "nuxt": "^4.5.2",
-    "nuxt-og-image": "^6.7.8",
-    "tailwindcss": "^4.3.3"
+    "motion-v": "^2.13.0",
+    "nuxt": "^4.7.1",
+    "nuxt-og-image": "^6.10.4",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
-    "@nuxtjs/sitemap": "^8.5.0",
-    "eslint": "^10.10.0",
+    "@nuxtjs/sitemap": "^8.6.2",
+    "eslint": "^10.16.0",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.11"
+    "vue-tsc": "^3.3.14"
   },
   "packageManager": "pnpm@11.5.0"
 }
