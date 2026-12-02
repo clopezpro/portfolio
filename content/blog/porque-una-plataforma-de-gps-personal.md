@@ -11,7 +11,7 @@ author:
     alt: Christian Lopez
 ---
 
-En el año 2021 adquirí un vehículo nuevo. Como es habitual en muchas concesionarias, el auto venía con un dispositivo de rastreo satelital (GPS) preinstalado. En la factura final, este dispositivo de la reconocida marca **Teltonika** figuraba con un costo de **$500 USD**. 
+En el año 2021 adquirí un vehículo nuevo. Como es habitual en muchas concesionarias, el auto venía con un dispositivo de rastreo satelital (GPS) preinstalado. En la factura final, este dispositivo figuraba con un costo de **$500 USD**. 
 
 Como desarrollador con curiosidad innata, mi primer instinto fue investigar. Busqué el modelo exacto del GPS en internet y descubrí que su precio de venta al público en el mercado no superaba los **$120 USD**. Pero el abuso comercial no terminaba ahí: la empresa proveedora del servicio de rastreo exigía un pago de **$150 USD anuales** por la renovación de la licencia para usar su plataforma. 
 
@@ -25,7 +25,7 @@ En ese momento lo tuve claro: no iba a pagar una suscripción anual por un servi
 
 Afortunadamente, contaba con un as bajo la manga. Durante mi paso por **Code Plus**, uno de los proyectos que me asignaron consistió precisamente en configurar un servidor Linux con **Node.js** para manejar e interpretar las tramas TCP que emiten los dispositivos de rastreo vía GSM (red celular). 
 
-Los dispositivos GPS no hacen magia; periódicamente emiten un paquete de datos (trama) usando protocolos específicos (como el Codec 8 o Codec 8 Extended de Teltonika) sobre una conexión de red. Esta trama incluye latitud, longitud, velocidad, estado del motor, y eventos de los sensores.
+Los dispositivos GPS no hacen magia; periódicamente emiten un paquete de datos (trama) usando protocolos de comunicación binarios sobre una conexión de red. Esta trama incluye latitud, longitud, velocidad, estado del motor, y eventos de los sensores.
 
 Conocer este flujo técnico de antemano me dio la confianza necesaria para asumir el reto. Sabía que interpretar esos bytes y guardarlos en una base de datos estaba completamente a mi alcance.
 
@@ -79,7 +79,7 @@ Para hacer la plataforma viable, escalable y, sobre todo, económica, diseñé u
 
 ```mermaid
 graph TD
-    A[Dispositivo GPS Teltonika] -->|Trama TCP via GSM| B[VPS Económico / Servidor Node.js]
+    A[Dispositivo GPS] -->|Trama TCP via GSM| B[VPS Económico / Servidor Node.js]
     B -->|Logs históricos| C[Almacenamiento en archivos por IMEI]
     B -->|Último estado| D[Base de datos de última ubicación]
     B -->|Notificaciones instantáneas| E[API de Telegram]
