@@ -91,6 +91,24 @@ export default defineContentConfig({
             title: z.string().optional()
           })).optional()
         }).optional(),
+        signature: z.object({
+          badge: z.string().optional(),
+          title: z.string(),
+          description: z.string(),
+          highlights: z.array(z.object({
+            label: z.string(),
+            icon: z.string().editor({ input: 'icon' })
+          })).optional(),
+          plans: z.array(z.object({
+            title: z.string(),
+            description: z.string(),
+            icon: z.string().editor({ input: 'icon' }),
+            badge: z.string().optional(),
+            features: z.array(z.string())
+          })),
+          trustNote: z.string().optional(),
+          ctaLinks: z.array(createButtonSchema()).optional()
+        }).optional(),
         blog: createBaseSchema(),
         faq: createBaseSchema().extend({
           categories: z.array(

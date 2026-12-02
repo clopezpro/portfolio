@@ -58,7 +58,8 @@ useHead({
               'Resolución No. NAC-DGERCGC26-00000027',
               'RUC 0931048003001',
               'Arquitectura de Software Nuxt y TypeScript',
-              'Firma Electrónica XAdES-BES'
+              'Firma Electrónica XAdES-BES',
+              'Emisión de Firmas Electrónicas'
             ]
           },
           {
@@ -76,7 +77,7 @@ useHead({
               '@type': 'Country',
               'name': 'Ecuador'
             },
-            'description': 'Servicios profesionales de desarrollo de software contable y facturación electrónica autorizada por el SRI en Ecuador bajo el RUC 0931048003001.'
+            'description': 'Servicios profesionales de desarrollo de software contable, facturación electrónica autorizada por el SRI y emisión al instante de firmas electrónicas para personas naturales y compañías en Ecuador bajo el RUC 0931048003001.'
           },
           {
             '@type': 'SoftwareApplication',
@@ -121,6 +122,16 @@ useHead({
       :inViewOptions="{ once: true }"
     >
       <LandingProviderSection :provider="page.provider" />
+    </Motion>
+
+    <Motion
+      v-if="page.signature"
+      :initial="{ opacity: 0, transform: 'translateY(24px)' }"
+      :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
+      :transition="{ duration: 0.6, ease: 'easeOut' }"
+      :inViewOptions="{ once: true }"
+    >
+      <LandingSignatureSection :signature="page.signature" />
     </Motion>
 
     <Motion

@@ -99,6 +99,48 @@ provider:
     - label: "Actualizaciones Continuas"
       icon: "i-lucide-refresh-cw"
 
+signature:
+  badge: "Firmas Electrónicas"
+  title: "Proveedor Autorizado de Firmas Electrónicas"
+  description: "Emisión al instante para persona natural o compañía en Ecuador, con proceso seguro, respaldo directo y total confianza."
+  highlights:
+    - label: "Emisión al instante"
+      icon: "i-lucide-zap"
+    - label: "Proveedor autorizado"
+      icon: "i-lucide-shield-check"
+    - label: "Trato directo y confiable"
+      icon: "i-lucide-handshake"
+  plans:
+    - title: "Persona Natural"
+      badge: "Emisión Inmediata"
+      icon: "i-lucide-user-check"
+      description: "Para profesionales independientes, emprendedores y trámites personales o tributarios."
+      features:
+        - "Validación ágil y emisión al instante"
+        - "Lista para facturación electrónica del SRI"
+        - "Válida para contratos y documentos digitales"
+    - title: "Compañía"
+      badge: "Empresas"
+      icon: "i-lucide-building-2"
+      description: "Para representantes legales, áreas contables y operaciones empresariales."
+      features:
+        - "Emisión inmediata para representante legal o miembro de empresa"
+        - "Compatible con sistemas ERP, facturación y trámites corporativos"
+        - "Acompañamiento técnico directo durante el proceso"
+  trustNote: "Verificación segura de identidad, confidencialidad y soporte directo sin intermediarios."
+  ctaLinks:
+    - label: "Solicitar Firma Electrónica"
+      icon: "i-lucide-mail"
+      to: "mailto:clopezpro@outlook.com?subject=Solicitud%20de%20Firma%20Electr%C3%B3nica"
+      color: "primary"
+      variant: "solid"
+    - label: "Agendar asesoría"
+      icon: "i-lucide-calendar"
+      to: "https://cal.com/clopezpro"
+      color: "neutral"
+      variant: "subtle"
+      target: "_blank"
+
 clients:
   title: "Clientes (Freelance)"
   items:
