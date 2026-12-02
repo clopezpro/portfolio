@@ -7,6 +7,7 @@ export default defineAppConfig({
     },
     meetingLink: 'https://cal.com/clopezpro',
     email: 'clopezpro@outlook.com',
+    whatsapp: '59361255848',
     available: true
   },
   ui: {

@@ -10,6 +10,7 @@ const createButtonSchema = () => z.object({
   label: z.string(),
   icon: z.string().optional(),
   to: z.string().optional(),
+  whatsappMessage: z.string().optional(),
   color: z.enum(['primary', 'neutral', 'success', 'warning', 'error', 'info']).optional(),
   size: z.enum(['xs', 'sm', 'md', 'lg', 'xl']).optional(),
   variant: z.enum(['solid', 'outline', 'subtle', 'soft', 'ghost', 'link']).optional(),
@@ -83,6 +84,7 @@ export default defineContentConfig({
           systemUrl: z.string(),
           systemImage: z.string().optional(),
           description: z.string(),
+          posNote: z.string().optional(),
           trustPoints: z.array(z.string()).optional(),
           ctaLinks: z.array(createButtonSchema()).optional(),
           features: z.array(z.object({
@@ -107,7 +109,17 @@ export default defineContentConfig({
             features: z.array(z.string())
           })),
           trustNote: z.string().optional(),
+          bundleNote: z.string().optional(),
           ctaLinks: z.array(createButtonSchema()).optional()
+        }).optional(),
+        clients: z.object({
+          title: z.string(),
+          description: z.string().optional(),
+          items: z.array(z.object({
+            name: z.string(),
+            description: z.string(),
+            logo: z.string().optional()
+          }))
         }).optional(),
         blog: createBaseSchema(),
         faq: createBaseSchema().extend({
@@ -121,6 +133,11 @@ export default defineContentConfig({
                 })
               )
             }))
+        }).optional(),
+        contact: createBaseSchema().extend({
+          badge: z.string().optional(),
+          services: z.array(z.string()).optional(),
+          links: z.array(createButtonSchema()).optional()
         }).optional()
       })
     }),

@@ -32,5 +32,38 @@ defineProps<{
         {{ page.about.description }}
       </p>
     </div>
+
+    <div
+      v-if="page.about.metrics?.length"
+      class="grid grid-cols-1 sm:grid-cols-3 gap-4"
+    >
+      <UPageCard
+        v-for="(metric, idx) in page.about.metrics"
+        :key="idx"
+        as="article"
+        variant="subtle"
+        :ui="{
+          container: 'p-4 sm:p-5',
+          wrapper: 'w-full'
+        }"
+      >
+        <template #body>
+          <div class="space-y-1">
+            <p class="text-2xl sm:text-3xl font-bold tracking-tight text-primary">
+              {{ metric.value }}
+            </p>
+            <h3 class="text-sm font-semibold text-highlighted">
+              {{ metric.label }}
+            </h3>
+            <p
+              v-if="metric.description"
+              class="text-xs text-muted leading-relaxed"
+            >
+              {{ metric.description }}
+            </p>
+          </div>
+        </template>
+      </UPageCard>
+    </div>
   </section>
 </template>

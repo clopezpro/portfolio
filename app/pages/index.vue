@@ -135,6 +135,16 @@ useHead({
     </Motion>
 
     <Motion
+      v-if="page.clients"
+      :initial="{ opacity: 0, transform: 'translateY(24px)' }"
+      :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
+      :transition="{ duration: 0.6, ease: 'easeOut' }"
+      :inViewOptions="{ once: true }"
+    >
+      <LandingClients :clients="page.clients" />
+    </Motion>
+
+    <Motion
       :initial="{ opacity: 0, transform: 'translateY(24px)' }"
       :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
       :transition="{ duration: 0.6, ease: 'easeOut' }"
@@ -149,7 +159,17 @@ useHead({
       :transition="{ duration: 0.6, ease: 'easeOut' }"
       :inViewOptions="{ once: true }"
     >
-      <LandingBlog :page />
+      <LandingTestimonials :page />
+    </Motion>
+
+    <Motion
+      v-if="page.faq"
+      :initial="{ opacity: 0, transform: 'translateY(24px)' }"
+      :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
+      :transition="{ duration: 0.6, ease: 'easeOut' }"
+      :inViewOptions="{ once: true }"
+    >
+      <LandingFAQ :page />
     </Motion>
 
     <Motion
@@ -158,7 +178,17 @@ useHead({
       :transition="{ duration: 0.6, ease: 'easeOut' }"
       :inViewOptions="{ once: true }"
     >
-      <LandingTestimonials :page />
+      <LandingBlog :page />
+    </Motion>
+
+    <Motion
+      v-if="page.contact"
+      :initial="{ opacity: 0, transform: 'translateY(24px)' }"
+      :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
+      :transition="{ duration: 0.6, ease: 'easeOut' }"
+      :inViewOptions="{ once: true }"
+    >
+      <LandingContactCTA :contact="page.contact" />
     </Motion>
   </UPage>
 </template>

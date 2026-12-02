@@ -5,16 +5,17 @@ title: "Hola, soy Christian López, desarrollador de software "
 description: "Con más de 9 años de experiencia en desarrollo de software contable fullstack vía Nuxt, TypeScript, PHP y entornos Linux."
 hero:
   links:
-    - label: "Perfil DEV"
-      to: https://github.com/clopezpro
-      icon: "i-lucide-github"
-      target: "_blank"
-      color: "neutral"
-    - label: "Explorar portafolio"
-      to: "/projects"
-      icon: "i-lucide-arrow-up-right"
-      trailing: true
+    - label: "Cotizar por WhatsApp"
+      icon: "i-simple-icons-whatsapp"
       color: "primary"
+      variant: "solid"
+      target: "_blank"
+      whatsappMessage: "Hola Christian, quiero información sobre licencias de Facturador y firmas electrónicas."
+    - label: "Ver Facturador y Firmas"
+      to: "#facturador"
+      icon: "i-lucide-arrow-right"
+      trailing: true
+      color: "neutral"
       variant: "subtle"
   images:
     - src: /hero/OG IMG facturador.webp
@@ -29,7 +30,7 @@ hero:
 about:
   badge: "Ingeniería de Software & Negocios"
   title: "Sistemas sin Intermediarios"
-  description: "La estabilidad de un negocio esta estrictamente relacionado con el sistema informático que lo respalda. No es algo que se pueda ignorar. Por eso, la comunicación es directa con contadores, financieros, gerentes y usuarios sin burocracia."
+  description: "La estabilidad de un negocio está estrictamente relacionada con el sistema informático que lo respalda. No es algo que se pueda ignorar. Por eso, la comunicación es directa con contadores, financieros, gerentes y usuarios sin burocracia."
   metrics:
     - value: "+9 Años"
       label: "En Producción"
@@ -69,21 +70,25 @@ provider:
   systemUrl: "https://facturador.clopezpro.com"
   systemImage: "https://res.cloudinary.com/facturador/image/upload/v1781022926/profolio/facturador-plus-light.webp"
   description: "Mantengo el desarrollo continuo y soporte técnico directo del sistema Facturador, operando bajo el RUC 0931048003001 conforme a la resolución No. NAC-DGERCGC26-00000027 del SRI."
+  posNote: "Compatible con punto de venta (POS), impresoras térmicas de 58/80 mm y lectores de código de barras para farmacias, asaderos, restaurantes y comercios."
   trustPoints:
     - "Conexión directa con los Web Services del SRI (ambientes de pruebas y producción)"
     - "Firma electrónica válida XAdES-BES en Facturas, Retenciones, Guías y Notas de Crédito"
     - "Software 100% de autoría propia, con soporte y actualizaciones normativas directas"
     - "Emisión ilimitada, control multiempresa y licenciamiento legal sin riesgos de estafa"
   ctaLinks:
+    - label: "Cotizar Licencia por WhatsApp"
+      icon: "i-simple-icons-whatsapp"
+      color: "primary"
+      variant: "solid"
+      target: "_blank"
+      whatsappMessage: "Hola Christian, quiero cotizar licencias del sistema Facturador."
     - label: "Probar Demo de Facturador"
       icon: "i-lucide-external-link"
       to: "https://facturador.clopezpro.com"
-      color: "primary"
-      target: "_blank"
-    - label: "Comprar Licencias / Contactar"
-      icon: "i-lucide-mail"
-      to: "mailto:clopezpro@outlook.com?subject=Consulta%20Licencias%20Facturador%20SRI"
       color: "neutral"
+      variant: "subtle"
+      target: "_blank"
   features:
     - label: "Código de Autoría Propia"
       icon: "i-lucide-file-code"
@@ -128,21 +133,23 @@ signature:
         - "Compatible con sistemas ERP, facturación y trámites corporativos"
         - "Acompañamiento técnico directo durante el proceso"
   trustNote: "Verificación segura de identidad, confidencialidad y soporte directo sin intermediarios."
+  bundleNote: "¿Empiezas desde cero? Combina tu Firma Electrónica emitida al instante con una licencia de Facturador lista para emitir el mismo día."
   ctaLinks:
-    - label: "Solicitar Firma Electrónica"
-      icon: "i-lucide-mail"
-      to: "mailto:clopezpro@outlook.com?subject=Solicitud%20de%20Firma%20Electr%C3%B3nica"
+    - label: "Solicitar Firma por WhatsApp"
+      icon: "i-simple-icons-whatsapp"
       color: "primary"
       variant: "solid"
-    - label: "Agendar asesoría"
-      icon: "i-lucide-calendar"
-      to: "https://cal.com/clopezpro"
+      target: "_blank"
+      whatsappMessage: "Hola Christian, necesito emitir una firma electrónica (Persona Natural / Compañía)."
+    - label: "Escribir por correo"
+      icon: "i-lucide-mail"
+      to: "mailto:clopezpro@outlook.com?subject=Solicitud%20de%20Firma%20Electr%C3%B3nica"
       color: "neutral"
       variant: "subtle"
-      target: "_blank"
 
 clients:
-  title: "Clientes (Freelance)"
+  title: "Negocios que confían en mis sistemas"
+  description: "Empresas y comercios en Ecuador operando con soluciones de facturación, inventario y software a medida."
   items:
     - name: "LP Motos Sport"
       description: "Venta de repuestos de moto"
@@ -152,13 +159,16 @@ clients:
       logo: "https://res.cloudinary.com/facturador/image/upload/v1743351119/developer/facturador/0955267802001/logo_001.webp"
     - name: "Electrónica Siglo 21"
       description: "Distribuidora de tecnología"
-      logo: "https://siglo21.net/wp-content/uploads/2023/11/logo_SG21_positivo.png"
+      logo: "/clients/electronica-siglo-21.png"
     - name: "Expotuna"
       description: "Camaronera"
-      logo: ""
+      logo: "/clients/expotuna.png"
     - name: "Ferriagro"
       description: "Venta de productos agrícolas"
       logo: "https://res.cloudinary.com/facturador/image/upload/v1744855613/developer/facturador/0921704565001/logo_001.webp"
+    - name: "AnderMotor's"
+      description: "Repuestos, lubricantes y taller de motos"
+      logo: "/clients/andermotors.jpg"
   
 testimonials:
   - quote: "Christian me ayudó con la implementación del sistema contable, nóminas y cobranza en la empresa INTERTUBEP S.A."
@@ -184,3 +194,51 @@ testimonials:
         alt: 'CPA Mariela Banchon'
 blog:
   title: "Últimos Artículos"
+
+faq:
+  title: "Preguntas Frecuentes"
+  description: "Respuestas rápidas sobre licencias de Facturador y emisión de firmas electrónicas."
+  categories:
+    - title: "Facturador SaaS"
+      questions:
+        - label: "¿Cómo funciona el licenciamiento del sistema Facturador?"
+          content: "Opera bajo modalidad SaaS con soporte técnico directo, actualizaciones normativas ante el SRI y sin intermediarios. Se adapta a negocios individuales o esquemas multiempresa y multisucursal."
+        - label: "¿Es compatible con farmacias, asaderos y equipos de punto de venta (POS)?"
+          content: "Sí. El sistema soporta flujos de caja rápida, inventario y emisión electrónica compatible con impresoras térmicas de 58/80 mm y lectores de código de barras."
+        - label: "¿Puedo probar Facturador antes de contratar una licencia?"
+          content: "Sí. Puedes acceder a la demo en facturador.clopezpro.com o escribir por WhatsApp para coordinar una demostración guiada según tu tipo de negocio."
+    - title: "Firmas Electrónicas"
+      questions:
+        - label: "¿En cuánto tiempo se emite la firma electrónica?"
+          content: "La emisión se realiza al instante una vez completada la validación de identidad, tanto para persona natural como para compañía."
+        - label: "¿Qué requisitos necesito para solicitar la firma electrónica?"
+          content: "Para persona natural: cédula vigente, correo electrónico activo y validación de identidad (RUC si emitirás comprobantes). Para compañía: además se requiere el nombramiento vigente del representante legal."
+        - label: "¿Puedo adquirir la firma electrónica junto con Facturador?"
+          content: "Sí. Puedes contratar ambos servicios de forma conjunta para dejar tu firma configurada y empezar a emitir comprobantes electrónicos el mismo día."
+
+contact:
+  badge: "Contacto Directo"
+  title: "¿Listo para facturar sin complicaciones?"
+  description: "Escríbeme por WhatsApp para cotizar licencias de Facturador, emitir tu firma electrónica al instante o consultar un desarrollo a medida."
+  services:
+    - "Licencias Facturador SaaS"
+    - "Firmas Electrónicas al instante"
+    - "Software contable y a medida"
+  links:
+    - label: "Hablar por WhatsApp"
+      icon: "i-simple-icons-whatsapp"
+      color: "primary"
+      variant: "solid"
+      target: "_blank"
+      whatsappMessage: "Hola Christian, quiero asesoría sobre Facturador y Firmas Electrónicas."
+    - label: "Agendar llamada"
+      icon: "i-lucide-calendar"
+      to: "https://cal.com/clopezpro"
+      color: "neutral"
+      variant: "subtle"
+      target: "_blank"
+    - label: "Enviar correo"
+      icon: "i-lucide-mail"
+      to: "mailto:clopezpro@outlook.com?subject=Consulta%20de%20Servicios"
+      color: "neutral"
+      variant: "outline"

@@ -3,9 +3,13 @@ import type { IndexCollectionItem } from '@nuxt/content'
 
 const { footer, global } = useAppConfig()
 
-defineProps<{
+const props = defineProps<{
   page: IndexCollectionItem
 }>()
+
+const resolvedHeroLinks = computed(() =>
+  (props.page.hero?.links ?? []).map(link => resolveActionLink(link, global.whatsapp))
+)
 </script>
 
 <template>
@@ -102,10 +106,13 @@ defineProps<{
         }"
       >
         <div
-          v-if="page.hero.links"
+          v-if="resolvedHeroLinks.length"
           class="flex flex-wrap items-center justify-center gap-2"
         >
-          <UButton v-bind="page.hero.links[0]" />
+          <UButton
+            v-if="resolvedHeroLinks[0]"
+            v-bind="resolvedHeroLinks[0]"
+          />
           <UButton
             :color="global.available ? 'success' : 'error'"
             variant="ghost"
@@ -127,8 +134,8 @@ defineProps<{
             </template>
           </UButton>
           <UButton
-            v-if="page.hero.links[1]"
-            v-bind="page.hero.links[1]"
+            v-if="resolvedHeroLinks[1]"
+            v-bind="resolvedHeroLinks[1]"
           />
           <UButton
             v-else

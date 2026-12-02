@@ -17,7 +17,7 @@ const items = computed(() => {
 
 const ui = {
   root: 'flex items-center gap-4 w-full',
-  list: 'relative flex bg-transparent dark:bg-transparent gap-2 px-0',
+  list: 'relative flex flex-wrap justify-center bg-transparent dark:bg-transparent gap-2 px-0',
   indicator: 'absolute top-[4px] duration-200 ease-out focus:outline-none rounded-lg bg-elevated/60',
   trigger: 'px-3 py-2 rounded-lg hover:bg-muted/50 data-[state=active]:text-highlighted data-[state=inactive]:text-muted',
   label: 'truncate'
@@ -30,9 +30,9 @@ const ui = {
     :title="page.faq.title"
     :description="page.faq.description"
     :ui="{
-      container: 'px-0 pt-0! gap-4 sm:gap-4',
-      title: 'text-left text-xl sm:text-xl lg:text-2xl font-medium',
-      description: 'text-left mt-2 text-sm sm:text-md lg:text-sm text-muted'
+      container: 'py-12 sm:py-16 gap-6',
+      title: 'text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-highlighted text-center',
+      description: 'text-muted text-center max-w-2xl mx-auto mt-2 text-sm sm:text-base'
     }"
   >
     <UTabs
@@ -42,7 +42,7 @@ const ui = {
     >
       <template #content="{ item }">
         <UAccordion
-          trailingIcon="lucide:plus"
+          trailingIcon="i-lucide-plus"
           :items="item.questions"
           :unmountOnHide="false"
           :ui="{
@@ -52,11 +52,9 @@ const ui = {
           }"
         >
           <template #body="{ item: _item }">
-            <MDC
-              :value="_item.content"
-              unwrap="p"
-              class="px-4"
-            />
+            <p class="px-4 pb-3 text-sm text-muted leading-relaxed">
+              {{ _item.content }}
+            </p>
           </template>
         </UAccordion>
       </template>

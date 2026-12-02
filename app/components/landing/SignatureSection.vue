@@ -1,9 +1,15 @@
 <script setup lang="ts">
 import type { IndexCollectionItem } from '@nuxt/content'
 
-defineProps<{
+const { global } = useAppConfig()
+
+const props = defineProps<{
   signature: NonNullable<IndexCollectionItem['signature']>
 }>()
+
+const resolvedCtaLinks = computed(() =>
+  (props.signature.ctaLinks ?? []).map(link => resolveActionLink(link, global.whatsapp))
+)
 </script>
 
 <template>
@@ -106,7 +112,32 @@ defineProps<{
       </div>
 
       <div
-        v-if="signature.trustNote || signature.ctaLinks?.length"
+        v-if="signature.bundleNote"
+        class="mt-6 rounded-xl border border-primary/30 bg-primary/5 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left"
+      >
+        <div class="flex items-start sm:items-center gap-2.5">
+          <UIcon
+            name="i-lucide-sparkles"
+            class="size-5 text-primary shrink-0 mt-0.5 sm:mt-0"
+            aria-hidden="true"
+          />
+          <p class="text-sm text-toned">
+            {{ signature.bundleNote }}
+          </p>
+        </div>
+        <UButton
+          to="#facturador"
+          label="Ver Facturador"
+          color="primary"
+          variant="link"
+          icon="i-lucide-arrow-right"
+          trailing
+          class="shrink-0"
+        />
+      </div>
+
+      <div
+        v-if="signature.trustNote || resolvedCtaLinks.length"
         class="mt-8 flex flex-col items-center gap-4 text-center"
       >
         <p
@@ -122,11 +153,11 @@ defineProps<{
         </p>
 
         <div
-          v-if="signature.ctaLinks?.length"
+          v-if="resolvedCtaLinks.length"
           class="flex flex-wrap items-center justify-center gap-3"
         >
           <UButton
-            v-for="(link, idx) in signature.ctaLinks"
+            v-for="(link, idx) in resolvedCtaLinks"
             :key="idx"
             v-bind="link"
             size="md"
