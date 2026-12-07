@@ -17,35 +17,41 @@ defineProps<{
     }"
   >
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-      <article
+      <Motion
         v-for="(client, idx) in clients.items"
         :key="idx"
-        class="rounded-xl border border-default bg-elevated/40 p-4 flex flex-col items-center text-center gap-2.5"
+        :initial="{ opacity: 0, transform: 'translateY(14px)' }"
+        :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
+        :transition="{ duration: 0.35, delay: 0.05 * idx, ease: 'easeOut' }"
+        :inViewOptions="{ once: true }"
+        class="flex"
       >
-        <div class="size-14 rounded-xl overflow-hidden flex items-center justify-center ring-1 ring-default/15 bg-default/80">
-          <img
-            v-if="client.logo"
-            :src="client.logo"
-            :alt="`Logo de ${client.name}`"
-            class="size-full object-contain"
-            loading="lazy"
-          >
-          <UIcon
-            v-else
-            name="i-lucide-building"
-            class="size-7 text-muted"
-            aria-hidden="true"
-          />
-        </div>
+        <article class="w-full rounded-xl border border-default bg-elevated/40 p-4 flex flex-col items-center text-center gap-2.5">
+          <div class="size-14 rounded-xl overflow-hidden flex items-center justify-center ring-1 ring-default/15 bg-default/80">
+            <img
+              v-if="client.logo"
+              :src="client.logo"
+              :alt="`Logo de ${client.name}`"
+              class="size-full object-contain"
+              loading="lazy"
+            >
+            <UIcon
+              v-else
+              name="i-lucide-building"
+              class="size-7 text-muted"
+              aria-hidden="true"
+            />
+          </div>
 
-        <h3 class="text-sm font-semibold text-highlighted">
-          {{ client.name }}
-        </h3>
+          <h3 class="text-sm font-semibold text-highlighted">
+            {{ client.name }}
+          </h3>
 
-        <p class="text-xs text-muted">
-          {{ client.description }}
-        </p>
-      </article>
+          <p class="text-xs text-muted">
+            {{ client.description }}
+          </p>
+        </article>
+      </Motion>
     </div>
   </UPageSection>
 </template>

@@ -4,6 +4,27 @@ import type { IndexCollectionItem } from '@nuxt/content'
 defineProps<{
   page: IndexCollectionItem
 }>()
+
+const isPaused = ref(false)
+const carouselRef = useTemplateRef('carouselRef')
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    isPaused.value = true
+  }
+})
+
+function togglePause() {
+  isPaused.value = !isPaused.value
+  const plugin = carouselRef.value?.emblaApi?.plugins()?.autoplay as
+    | { stop?: () => void, play?: () => void }
+    | undefined
+  if (isPaused.value) {
+    plugin?.stop?.()
+  } else {
+    plugin?.play?.()
+  }
+}
 </script>
 
 <template>
@@ -12,10 +33,23 @@ defineProps<{
       container: 'px-0 pt-0!'
     }"
   >
+    <div class="flex justify-end mb-2 px-4 sm:px-0">
+      <UButton
+        type="button"
+        size="xs"
+        color="neutral"
+        variant="subtle"
+        :icon="isPaused ? 'i-lucide-play' : 'i-lucide-pause'"
+        :label="isPaused ? 'Reanudar testimonios' : 'Pausar testimonios'"
+        @click="togglePause"
+      />
+    </div>
+
     <UCarousel
+      ref="carouselRef"
       v-slot="{ item }"
       :items="page.testimonials"
-      :autoplay="{ delay: 4000 }"
+      :autoplay="isPaused ? false : { delay: 4000, stopOnMouseEnter: true }"
       loop
       dots
       :ui="{

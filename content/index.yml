@@ -1,151 +1,111 @@
 seo:
-  title: "Christian López | Proveedor Facturación SRI (RUC 0931048003001)"
-  description: "Desarrollo de software contable y facturación electrónica en Ecuador. Proveedor autorizado SRI bajo el RUC 0931048003001, Res. No. NAC-DGERCGC26-00000027."
-title: "Hola, soy Christian López, desarrollador de software "
-description: "Con más de 9 años de experiencia en desarrollo de software contable fullstack vía Nuxt, TypeScript, PHP y entornos Linux."
+  title: "Christian López | Firmas Electrónicas, Facturador SRI y Dev Ecuador (RUC 0931048003001)"
+  description: "Christian Manuel López Camacho (RUC 0931048003001). Proveedor autorizado de firmas electrónicas en Ecuador, autor y distribuidor del sistema contable Facturador (licencias mensuales y anuales) y desarrollador de sistemas freelance."
+title: "Hola, soy Christian López, desarrollador de sistemas en Ecuador"
+description: "Más de 9 años creando sistemas contables y software en producción. Proveedor autorizado de Firmas Electrónicas (RUC 0931048003001), autor de Facturador y disponible para proyectos freelance."
 hero:
   links:
-    - label: "Cotizar por WhatsApp"
-      icon: "i-simple-icons-whatsapp"
+    - label: "Solicitar cotización"
+      icon: "i-lucide-send"
+      to: "#contacto"
       color: "primary"
       variant: "solid"
-      target: "_blank"
-      whatsappMessage: "Hola Christian, quiero información sobre licencias de Facturador y firmas electrónicas."
-    - label: "Ver Facturador y Firmas"
-      to: "#facturador"
-      icon: "i-lucide-arrow-right"
+    - label: "Ver servicios"
+      to: "#servicios"
+      icon: "i-lucide-arrow-down"
       trailing: true
       color: "neutral"
       variant: "subtle"
-  images:
-    - src: /hero/OG IMG facturador.webp
-      alt: Facturador Plus
-    - src: /hero/og_quoter.webp
-      alt: Cotizador Siglo 21 
-    - src: /hero/og_lector.webp
-      alt: Lector de Facturas Electrónicas
-    - src: /hero/osara.webp
-      alt: Osara
-   
+
+quickServices:
+  title: "¿En qué te puedo ayudar hoy?"
+  description: "Explora cada servicio en detalle o solicita tu cotización directa sin compromiso."
+  items:
+    - title: "Firmas Electrónicas"
+      badge: "Proveedor Autorizado"
+      description: "Emisión al instante en Ecuador (archivo .p12) con respaldo acreditado por ARCOTEL bajo el RUC 0931048003001."
+      icon: "i-lucide-signature"
+      to: "/firma-electronica-ecuador"
+      ctaLabel: "Ver Firmas Electrónicas"
+      contactService: "firma"
+    - title: "Sistema Contable Facturador"
+      badge: "Autor y Distribuidor"
+      description: "Facturación electrónica ante el SRI, inventario y POS con licencias mensuales o anuales bajo Res. NAC-DGERCGC26-00000027."
+      icon: "i-lucide-receipt"
+      to: "/facturador"
+      ctaLabel: "Ver Sistema Facturador"
+      contactService: "facturador"
+    - title: "Desarrollo Freelance"
+      badge: "+9 Años en Producción"
+      description: "Disponible para crear sistemas web a medida, módulos contables, integraciones con el SRI y APIs con código verificable en GitHub."
+      icon: "i-lucide-code-2"
+      to: "/desarrollo-freelance"
+      ctaLabel: "Ver Desarrollo Freelance"
+      contactService: "freelance"
+
 about:
   badge: "Ingeniería de Software & Negocios"
   title: "Sistemas sin Intermediarios"
-  description: "La estabilidad de un negocio está estrictamente relacionada con el sistema informático que lo respalda. No es algo que se pueda ignorar. Por eso, la comunicación es directa con contadores, financieros, gerentes y usuarios sin burocracia."
+  description: "La estabilidad de un negocio está estrictamente relacionada con el sistema informático que lo respalda. Por eso, el trato es directo con el desarrollador y proveedor autorizado, sin burocracia ni revendedores."
   metrics:
     - value: "+9 Años"
       label: "En Producción"
       description: "Construyendo sistemas de misión crítica en Ecuador"
     - value: "100%"
       label: "Código Propio"
-      description: "Sin dependencias opacas ni revendedores"
-    - value: "SRI Legal"
-      label: "Proveedor Directo"
-      description: "Firma XAdES-BES y servicios web oficiales"
+      description: "Autor y distribuidor directo de Facturador"
+    - value: "ARCOTEL & SRI"
+      label: "RUC 0931048003001"
+      description: "Firmas electrónicas acreditadas y facturación SRI"
   pillars:
     - title: "Arquitectura ERP y Software Contable"
       description: "Control integral de compras, inventarios, carteras y balances financieros adaptados a la operación real de la empresa."
       icon: "i-lucide-database"
       badge: "Misión Crítica"
     - title: "Facturación Electrónica SRI Nativa"
-      description: "Emisión masiva, esquemas XML/XSD y firma digital directa, eliminando intermediarios y sobrecostos por documento."
+      description: "Emisión masiva, esquemas XML/XSD y firma digital XAdES-BES directa, con licencias mensuales o anuales claras."
       icon: "i-lucide-receipt"
       badge: "Normativa Vigente"
     - title: "Trato Directo con el Desarrollador"
-      description: "Trabajo hombro a hombro con contadores, financieros y gerentes para automatizar procesos sin burocracia ni tickets."
+      description: "Trabajo hombro a hombro con contadores, financieros y gerentes para automatizar procesos sin burocracia."
       icon: "i-lucide-handshake"
       badge: "Soporte Ágil"
     - title: "Stack Moderno y Alta Disponibilidad"
-      description: "Interfaces reactivas de alta velocidad en Nuxt y TypeScript, sobre entornos Linux diseñados para operar sin interrupciones."
+      description: "Interfaces reactivas en Vue, Nuxt y TypeScript sobre entornos Linux diseñados para operar sin interrupciones."
       icon: "i-lucide-cpu"
       badge: "Rendimiento"
-    
-provider:
-  badge: "Sistema Facturador"
-  title: "Proveedor 0931048003001 de Facturación Electrónica en Ecuador"
-  ruc: "0931048003001"
-  resolution: "No. NAC-DGERCGC26-00000027"
-  activity: "J62021002 - Consultoría e instalación de software contable y de facturación"
-  date: "2023 - Actualidad"
-  systemName: "Facturador"
-  systemUrl: "https://facturador.clopezpro.com"
-  systemImage: "https://res.cloudinary.com/facturador/image/upload/v1781022926/profolio/facturador-plus-light.webp"
-  description: "Mantengo el desarrollo continuo y soporte técnico directo del sistema Facturador, operando bajo el RUC 0931048003001 conforme a la resolución No. NAC-DGERCGC26-00000027 del SRI."
-  posNote: "Compatible con punto de venta (POS), impresoras térmicas de 58/80 mm y lectores de código de barras para farmacias, asaderos, restaurantes y comercios."
-  trustPoints:
-    - "Conexión directa con los Web Services del SRI (ambientes de pruebas y producción)"
-    - "Firma electrónica válida XAdES-BES en Facturas, Retenciones, Guías y Notas de Crédito"
-    - "Software 100% de autoría propia, con soporte y actualizaciones normativas directas"
-    - "Emisión ilimitada, control multiempresa y licenciamiento legal sin riesgos de estafa"
-  ctaLinks:
-    - label: "Cotizar Licencia por WhatsApp"
-      icon: "i-simple-icons-whatsapp"
-      color: "primary"
-      variant: "solid"
-      target: "_blank"
-      whatsappMessage: "Hola Christian, quiero cotizar licencias del sistema Facturador."
-    - label: "Probar Demo de Facturador"
-      icon: "i-lucide-external-link"
-      to: "https://facturador.clopezpro.com"
-      color: "neutral"
-      variant: "subtle"
-      target: "_blank"
-  features:
-    - label: "Código de Autoría Propia"
-      icon: "i-lucide-file-code"
-    - label: "Alta Disponibilidad"
-      icon: "i-lucide-server"
-    - label: "Escalabilidad Garantizada"
-      icon: "i-lucide-layers"
-    - label: "Encargado LOPDP"
-      icon: "i-lucide-shield-check"
-      title: "Como proveedor de un sistema ERP/facturación electrónica en Ecuador, mi figura principal bajo la Ley Orgánica de Protección de Datos Personales (LOPDP) es Encargado"
-    - label: "Acciones Auditables"
-      icon: "i-lucide-file-check"
-    - label: "Actualizaciones Continuas"
-      icon: "i-lucide-refresh-cw"
 
-signature:
-  badge: "Firmas Electrónicas"
-  title: "Proveedor Autorizado de Firmas Electrónicas"
-  description: "Emisión al instante para persona natural o compañía en Ecuador, con proceso seguro, respaldo directo y total confianza."
-  highlights:
-    - label: "Emisión al instante"
-      icon: "i-lucide-zap"
-    - label: "Proveedor autorizado"
-      icon: "i-lucide-shield-check"
-    - label: "Trato directo y confiable"
-      icon: "i-lucide-handshake"
-  plans:
-    - title: "Persona Natural"
-      badge: "Emisión Inmediata"
-      icon: "i-lucide-user-check"
-      description: "Para profesionales independientes, emprendedores y trámites personales o tributarios."
-      features:
-        - "Validación ágil y emisión al instante"
-        - "Lista para facturación electrónica del SRI"
-        - "Válida para contratos y documentos digitales"
-    - title: "Compañía"
-      badge: "Empresas"
-      icon: "i-lucide-building-2"
-      description: "Para representantes legales, áreas contables y operaciones empresariales."
-      features:
-        - "Emisión inmediata para representante legal o miembro de empresa"
-        - "Compatible con sistemas ERP, facturación y trámites corporativos"
-        - "Acompañamiento técnico directo durante el proceso"
-  trustNote: "Verificación segura de identidad, confidencialidad y soporte directo sin intermediarios."
-  bundleNote: "¿Empiezas desde cero? Combina tu Firma Electrónica emitida al instante con una licencia de Facturador lista para emitir el mismo día."
-  ctaLinks:
-    - label: "Solicitar Firma por WhatsApp"
-      icon: "i-simple-icons-whatsapp"
-      color: "primary"
-      variant: "solid"
-      target: "_blank"
-      whatsappMessage: "Hola Christian, necesito emitir una firma electrónica (Persona Natural / Compañía)."
-    - label: "Escribir por correo"
-      icon: "i-lucide-mail"
-      to: "mailto:clopezpro@outlook.com?subject=Solicitud%20de%20Firma%20Electr%C3%B3nica"
-      color: "neutral"
-      variant: "subtle"
+experience:
+  title: "Experiencia en Producción"
+  description: "Trayectoria construyendo sistemas reales que operan todos los días en empresas y comercios de Ecuador."
+  items:
+    - date: "2023 - Actualidad"
+      position: "Autor y Distribuidor SRI / Firmas Electrónicas —"
+      company:
+        name: "Facturador & Firmas Electrónicas (RUC 0931048003001)"
+        url: "https://facturador.clopezpro.com"
+        logo: "i-lucide-badge-check"
+        color: "#00DC82"
+    - date: "2022 - Actualidad"
+      position: "Desarrollador Fullstack & Open Source —"
+      company:
+        name: "Ecosistema SRI (SRI-MATCH, SRI XML Viewer)"
+        url: "https://github.com/clopezpro/sri-xml-viewer"
+        logo: "i-simple-icons-github"
+        color: "#10b981"
+    - date: "2023"
+      position: "Desarrollo de Software a Medida —"
+      company:
+        name: "Cotizador S21 para Electrónica Siglo 21"
+        logo: "i-lucide-zap"
+        color: "#0ea5e9"
+    - date: "2018 - 2022"
+      position: "Desarrollo ERP y Sistemas Contables —"
+      company:
+        name: "ERP OSARA (Intertubep S.A.) y proyectos con CodePlus / Grupo Meraki"
+        url: "https://www.intertubep.com.ec"
+        logo: "i-lucide-building-2"
+        color: "#6366f1"
 
 clients:
   title: "Negocios que confían en mis sistemas"
@@ -169,7 +129,7 @@ clients:
     - name: "AnderMotor's"
       description: "Repuestos, lubricantes y taller de motos"
       logo: "/clients/andermotors.jpg"
-  
+
 testimonials:
   - quote: "Christian me ayudó con la implementación del sistema contable, nóminas y cobranza en la empresa INTERTUBEP S.A."
     author:
@@ -177,14 +137,14 @@ testimonials:
       description: 'Contadora'
       avatar:
         src: 'https://res.cloudinary.com/facturador/image/upload/v1780706542/profolio/cpa-rosa-moreira.png'
-        srcset: 'https://res.cloudinary.com/facturador/image/upload/v1780706542/profolio/cpa-rosa-moreira.png'
+        alt: 'CPA Rosa Moreira'
   - quote: "Christian fue una pieza clave en la transformación digital de Intertubep. Me ayudó a realizar mi trabajo de manera eficiente y automatizada."
     author:
       name: 'Manuel Rivadeneira'
       description: 'Especialista en Atención al Cliente'
       avatar:
         src: 'https://res.cloudinary.com/facturador/image/upload/v1780706834/profolio/manuel-rivadeneira.jpg'
-        srcset: 'https://res.cloudinary.com/facturador/image/upload/v1780706834/profolio/manuel-rivadeneira.jpg'
+        alt: 'Manuel Rivadeneira'
   - quote: "Trabajar con Christian en el sistema Facturador Plus fue una experiencia muy positiva, ya que me ha permitido llevar una mejor gestión de la contabilidad y tener un mayor control de mis clientes."
     author:
       name: 'CPA Mariela Banchon'
@@ -192,53 +152,58 @@ testimonials:
       avatar:
         src: '/testimonials/cpa-mariela-banchon.jpg'
         alt: 'CPA Mariela Banchon'
+
 blog:
   title: "Últimos Artículos"
 
 faq:
   title: "Preguntas Frecuentes"
-  description: "Respuestas rápidas sobre licencias de Facturador y emisión de firmas electrónicas."
+  description: "Respuestas rápidas sobre firmas electrónicas, licencias de Facturador y desarrollo freelance."
   categories:
-    - title: "Facturador SaaS"
+    - title: "Firmas Electrónicas"
+      questions:
+        - label: "¿Cuál es el respaldo de emisión de las firmas electrónicas?"
+          content: "Soy proveedor autorizado de firmas electrónicas en Ecuador con respaldo de entidad certificadora acreditada por ARCOTEL, operando bajo el RUC 0931048003001."
+        - label: "¿En cuánto tiempo se emite la firma electrónica?"
+          content: "La emisión del archivo .p12 se realiza al instante una vez completada la validación de identidad, tanto para Persona Natural como para Compañía."
+        - label: "¿Qué requisitos necesito para solicitarla?"
+          content: "Para Persona Natural: cédula vigente y correo electrónico activo (RUC si emitirás comprobantes). Para Compañía: además se requiere el nombramiento vigente del representante legal."
+    - title: "Licencias Facturador"
       questions:
         - label: "¿Cómo funciona el licenciamiento del sistema Facturador?"
-          content: "Opera bajo modalidad SaaS con soporte técnico directo, actualizaciones normativas ante el SRI y sin intermediarios. Se adapta a negocios individuales o esquemas multiempresa y multisucursal."
+          content: "Soy el autor y distribuidor directo del sistema Facturador (RUC 0931048003001, Res. SRI No. NAC-DGERCGC26-00000027). Ofrezco licencias flexibles mensuales o anuales adaptadas a tu operación, bajo cotización directa."
         - label: "¿Es compatible con farmacias, asaderos y equipos de punto de venta (POS)?"
           content: "Sí. El sistema soporta flujos de caja rápida, inventario y emisión electrónica compatible con impresoras térmicas de 58/80 mm y lectores de código de barras."
         - label: "¿Puedo probar Facturador antes de contratar una licencia?"
-          content: "Sí. Puedes acceder a la demo en facturador.clopezpro.com o escribir por WhatsApp para coordinar una demostración guiada según tu tipo de negocio."
-    - title: "Firmas Electrónicas"
+          content: "Sí. Puedes acceder a la demo en facturador.clopezpro.com o enviarme tu consulta en el formulario de contacto para coordinar una demostración guiada."
+    - title: "Desarrollo Freelance"
       questions:
-        - label: "¿En cuánto tiempo se emite la firma electrónica?"
-          content: "La emisión se realiza al instante una vez completada la validación de identidad, tanto para persona natural como para compañía."
-        - label: "¿Qué requisitos necesito para solicitar la firma electrónica?"
-          content: "Para persona natural: cédula vigente, correo electrónico activo y validación de identidad (RUC si emitirás comprobantes). Para compañía: además se requiere el nombramiento vigente del representante legal."
-        - label: "¿Puedo adquirir la firma electrónica junto con Facturador?"
-          content: "Sí. Puedes contratar ambos servicios de forma conjunta para dejar tu firma configurada y empezar a emitir comprobantes electrónicos el mismo día."
+        - label: "¿Qué tipo de proyectos desarrollas como freelancer?"
+          content: "Desarrollo sistemas web fullstack, plataformas contables y de inventario, integraciones con Web Services del SRI, APIs REST y modernización de sistemas usando Vue/Nuxt, TypeScript, Node.js, PHP, MongoDB y MySQL."
+        - label: "¿Dónde puedo ver código de tus sistemas?"
+          content: "Puedes revisar mis proyectos públicos y herramientas open source del ecosistema SRI directamente en github.com/clopezpro."
+        - label: "¿Cómo se cotiza un desarrollo a medida?"
+          content: "Escríbeme por el formulario o correo contándome qué necesitas resolver. Evaluamos el alcance juntos y te entrego una cotización clara por proyecto o por fases."
 
 contact:
   badge: "Contacto Directo"
-  title: "¿Listo para facturar sin complicaciones?"
-  description: "Escríbeme por WhatsApp para cotizar licencias de Facturador, emitir tu firma electrónica al instante o consultar un desarrollo a medida."
+  title: "Cuéntame qué necesitas y te respondo personalmente"
+  description: "Déjame tu nombre, un breve comentario y el medio por el cual prefieres que te contacte. Cotizaciones sin compromiso para firmas electrónicas, licencias de Facturador o desarrollo freelance."
+  responseNote: "Atención directa con Christian López — sin intermediarios ni bots."
   services:
-    - "Licencias Facturador SaaS"
-    - "Firmas Electrónicas al instante"
-    - "Software contable y a medida"
-  links:
-    - label: "Hablar por WhatsApp"
-      icon: "i-simple-icons-whatsapp"
-      color: "primary"
-      variant: "solid"
-      target: "_blank"
-      whatsappMessage: "Hola Christian, quiero asesoría sobre Facturador y Firmas Electrónicas."
-    - label: "Agendar llamada"
-      icon: "i-lucide-calendar"
-      to: "https://cal.com/clopezpro"
-      color: "neutral"
-      variant: "subtle"
-      target: "_blank"
-    - label: "Enviar correo"
-      icon: "i-lucide-mail"
-      to: "mailto:clopezpro@outlook.com?subject=Consulta%20de%20Servicios"
-      color: "neutral"
-      variant: "outline"
+    - "Firmas Electrónicas al instante (RUC 0931048003001)"
+    - "Licencias Facturador mensuales o anuales"
+    - "Desarrollo de sistemas freelance a medida"
+  serviceOptions:
+    - value: "firma"
+      label: "Firma Electrónica"
+      description: "Persona Natural o Compañía, emisión al instante."
+    - value: "facturador"
+      label: "Licencia Facturador"
+      description: "Plan mensual o anual adaptado a tu negocio."
+    - value: "freelance"
+      label: "Proyecto Freelance"
+      description: "Software a medida, ERP, web o integración SRI."
+    - value: "otro"
+      label: "Otra consulta"
+      description: "Asesoría técnica o información general."

@@ -51,11 +51,24 @@ if (!posts.value) {
               <UIcon
                 name="i-lucide-arrow-right"
                 class="size-4 text-primary transition-all opacity-0 group-hover:translate-x-1 group-hover:opacity-100"
+                aria-hidden="true"
               />
             </template>
           </UButton>
         </template>
       </UBlogPost>
     </UBlogPosts>
+
+    <div class="pt-2">
+      <UButton
+        to="/blog"
+        color="neutral"
+        variant="link"
+        size="sm"
+        label="Ver todos los artículos"
+        trailingIcon="i-lucide-arrow-right"
+        class="px-0"
+      />
+    </div>
   </UPageSection>
 </template>

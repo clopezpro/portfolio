@@ -10,49 +10,61 @@ defineProps<{
   <UPageSection
     v-if="page.experience"
     :title="page.experience.title"
+    :description="page.experience.description"
     :ui="{
-      container: 'p-0! gap-4 sm:gap-4',
-      title: 'text-left text-xl sm:text-xl lg:text-2xl font-medium',
-      description: 'mt-2'
+      container: 'py-8 sm:py-12 px-0 gap-4 sm:gap-5',
+      title: 'text-left text-xl sm:text-2xl font-semibold text-highlighted',
+      description: 'text-left text-sm sm:text-base text-muted max-w-2xl mt-1'
     }"
   >
-    <template #description>
-      <div class="flex flex-col gap-2">
-        <Motion
-          v-for="(experience, index) in page.experience.items"
-          :key="index"
-          :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-          :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
-          :transition="{ delay: 0.4 + 0.2 * index }"
-          :inViewOptions="{ once: true }"
-          class="text-muted flex items-center text-nowrap gap-2"
-        >
-          <p class="text-sm">
-            {{ experience.date }}
-          </p>
-          <USeparator />
+    <div class="flex flex-col gap-3">
+      <Motion
+        v-for="(experience, index) in page.experience.items"
+        :key="index"
+        :initial="{ opacity: 0, transform: 'translateY(16px)' }"
+        :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
+        :transition="{ delay: 0.08 * index, duration: 0.4 }"
+        :inViewOptions="{ once: true }"
+        class="rounded-xl border border-default/60 bg-elevated/30 px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3"
+      >
+        <p class="text-xs sm:text-sm font-medium text-muted shrink-0 sm:w-36">
+          {{ experience.date }}
+        </p>
+
+        <USeparator class="hidden sm:block flex-1 max-w-12" />
+
+        <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1 min-w-0 text-sm">
+          <span class="text-toned">
+            {{ experience.position }}
+          </span>
           <ULink
-            class="flex items-center gap-1"
+            v-if="experience.company.url"
+            class="inline-flex items-center gap-1.5 font-medium hover:underline"
             :to="experience.company.url"
             target="_blank"
+            :style="{ color: experience.company.color }"
           >
-            <span class="text-sm">
-              {{ experience.position }}
-            </span>
-            <div
-              class="inline-flex items-center gap-1"
-              :style="{ color: experience.company.color }"
-            >
-              <span class="font-medium">{{ experience.company.name }}</span>
-              <UIcon :name="experience.company.logo" />
-            </div>
+            <span>{{ experience.company.name }}</span>
+            <UIcon
+              :name="experience.company.logo"
+              class="size-4 shrink-0"
+              aria-hidden="true"
+            />
           </ULink>
-        </Motion>
-      </div>
-    </template>
+          <span
+            v-else
+            class="inline-flex items-center gap-1.5 font-medium"
+            :style="{ color: experience.company.color }"
+          >
+            <span>{{ experience.company.name }}</span>
+            <UIcon
+              :name="experience.company.logo"
+              class="size-4 shrink-0"
+              aria-hidden="true"
+            />
+          </span>
+        </div>
+      </Motion>
+    </div>
   </UPageSection>
 </template>
-
-<style scoped>
-
-</style>
