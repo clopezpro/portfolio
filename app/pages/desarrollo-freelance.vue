@@ -355,7 +355,7 @@ useHead({
           to="/facturador"
           color="neutral"
           variant="ghost"
-          label="Conocer Facturador"
+          label="Conocer Facturador ERP"
         />
         <UButton
           to="/firma-electronica-ecuador"

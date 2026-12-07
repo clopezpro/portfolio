@@ -4,7 +4,7 @@ const { footer } = useAppConfig()
 const footerNav = [
   { label: 'Inicio', to: '/' },
   { label: 'Firmas Electrónicas', to: '/firma-electronica-ecuador' },
-  { label: 'Facturador', to: '/facturador' },
+  { label: 'Facturador ERP', to: '/facturador' },
   { label: 'Freelance', to: '/desarrollo-freelance' },
   { label: 'Proyectos', to: '/projects' },
   { label: 'Blog', to: '/blog' },

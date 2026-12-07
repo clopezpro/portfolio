@@ -78,7 +78,7 @@ const breadcrumbs = [
             Respaldo profesional y servicios en Ecuador
           </h2>
           <p class="text-xs sm:text-sm text-muted leading-relaxed">
-            Opero formalmente como <strong class="text-highlighted">{{ global.legalName }}</strong> (RUC <strong class="text-highlighted">{{ global.ruc }}</strong>): proveedor autorizado de firmas electrónicas en Ecuador (ARCOTEL), autor y distribuidor del sistema contable Facturador (Res. SRI {{ global.sriResolution }}) y desarrollador de sistemas freelance.
+            Opero formalmente como <strong class="text-highlighted">{{ global.legalName }}</strong> (RUC <strong class="text-highlighted">{{ global.ruc }}</strong>): proveedor autorizado de firmas electrónicas en Ecuador (ARCOTEL), autor y único distribuidor oficial del sistema contable Facturador ERP (Res. SRI {{ global.sriResolution }}) y desarrollador de sistemas freelance.
           </p>
         </div>
 
@@ -97,7 +97,7 @@ const breadcrumbs = [
             variant="subtle"
             size="sm"
             icon="i-lucide-receipt"
-            label="Sistema Facturador"
+            label="Facturador ERP"
           />
           <UButton
             to="/desarrollo-freelance"

@@ -1,8 +1,8 @@
 seo:
-  title: "Christian López | Firmas Electrónicas, Facturador SRI y Dev Ecuador (RUC 0931048003001)"
-  description: "Christian Manuel López Camacho (RUC 0931048003001). Proveedor autorizado de firmas electrónicas en Ecuador, autor y distribuidor del sistema contable Facturador (licencias mensuales y anuales) y desarrollador de sistemas freelance."
+  title: "Christian López | Firmas Electrónicas, Facturador ERP y Dev Ecuador (RUC 0931048003001)"
+  description: "Christian Manuel López Camacho (RUC 0931048003001). Proveedor autorizado de firmas electrónicas en Ecuador, autor y único distribuidor oficial de Facturador ERP (licencias mensuales y anuales con plan de contingencia offline) y desarrollador de sistemas freelance."
 title: "Hola, soy Christian López, desarrollador de sistemas en Ecuador"
-description: "Más de 9 años creando sistemas contables y software en producción. Proveedor autorizado de Firmas Electrónicas (RUC 0931048003001), autor de Facturador y disponible para proyectos freelance."
+description: "Más de 9 años creando sistemas contables y software en producción. Proveedor autorizado de Firmas Electrónicas (RUC 0931048003001), autor y único distribuidor oficial de Facturador ERP y disponible para proyectos freelance."
 hero:
   links:
     - label: "Solicitar cotización"
@@ -28,12 +28,12 @@ quickServices:
       to: "/firma-electronica-ecuador"
       ctaLabel: "Ver Firmas Electrónicas"
       contactService: "firma"
-    - title: "Sistema Contable Facturador"
-      badge: "Autor y Distribuidor"
-      description: "Facturación electrónica ante el SRI, inventario y POS con licencias mensuales o anuales bajo Res. NAC-DGERCGC26-00000027."
+    - title: "Facturador ERP"
+      badge: "Único Distribuidor"
+      description: "Facturación electrónica ante el SRI, inventario, POS y plan de contingencia offline con app de escritorio bajo Res. NAC-DGERCGC26-00000027."
       icon: "i-lucide-receipt"
       to: "/facturador"
-      ctaLabel: "Ver Sistema Facturador"
+      ctaLabel: "Ver Facturador ERP"
       contactService: "facturador"
     - title: "Desarrollo Freelance"
       badge: "+9 Años en Producción"
@@ -53,7 +53,7 @@ about:
       description: "Construyendo sistemas de misión crítica en Ecuador"
     - value: "100%"
       label: "Código Propio"
-      description: "Autor y distribuidor directo de Facturador"
+      description: "Autor y único distribuidor oficial de Facturador ERP"
     - value: "ARCOTEL & SRI"
       label: "RUC 0931048003001"
       description: "Firmas electrónicas acreditadas y facturación SRI"
@@ -80,9 +80,9 @@ experience:
   description: "Trayectoria construyendo sistemas reales que operan todos los días en empresas y comercios de Ecuador."
   items:
     - date: "2023 - Actualidad"
-      position: "Autor y Distribuidor SRI / Firmas Electrónicas —"
+      position: "Autor y Único Distribuidor SRI / Firmas Electrónicas —"
       company:
-        name: "Facturador & Firmas Electrónicas (RUC 0931048003001)"
+        name: "Facturador ERP & Firmas Electrónicas (RUC 0931048003001)"
         url: "https://facturador.clopezpro.com"
         logo: "i-lucide-badge-check"
         color: "#00DC82"
@@ -158,7 +158,7 @@ blog:
 
 faq:
   title: "Preguntas Frecuentes"
-  description: "Respuestas rápidas sobre firmas electrónicas, licencias de Facturador y desarrollo freelance."
+  description: "Respuestas rápidas sobre firmas electrónicas, licencias de Facturador ERP y desarrollo freelance."
   categories:
     - title: "Firmas Electrónicas"
       questions:
@@ -168,13 +168,17 @@ faq:
           content: "La emisión del archivo .p12 se realiza al instante una vez completada la validación de identidad, tanto para Persona Natural como para Compañía."
         - label: "¿Qué requisitos necesito para solicitarla?"
           content: "Para Persona Natural: cédula vigente y correo electrónico activo (RUC si emitirás comprobantes). Para Compañía: además se requiere el nombramiento vigente del representante legal."
-    - title: "Licencias Facturador"
+    - title: "Licencias Facturador ERP"
       questions:
-        - label: "¿Cómo funciona el licenciamiento del sistema Facturador?"
-          content: "Soy el autor y distribuidor directo del sistema Facturador (RUC 0931048003001, Res. SRI No. NAC-DGERCGC26-00000027). Ofrezco licencias flexibles mensuales o anuales adaptadas a tu operación, bajo cotización directa."
+        - label: "¿Cómo funciona el licenciamiento de Facturador ERP?"
+          content: "Soy el autor y único distribuidor oficial de Facturador ERP (RUC 0931048003001, Res. SRI No. NAC-DGERCGC26-00000027). No trabajo con revendedores ni terceros: si alguien más te ofrece este sistema fuera de clopezpro.com o clopezpro@outlook.com, es una estafa. Ofrezco licencias mensuales o anuales bajo cotización directa."
+        - label: "¿Qué pasa si se cae el internet en mi negocio?"
+          content: "Al ser un sistema web, el servicio de internet es indispensable para operar en línea. Sin embargo, si algún día falla el internet, Facturador ERP incluye una aplicación de escritorio de contingencia para seguir facturando tus productos y, apenas vuelve el servicio web, se sincroniza automáticamente."
+        - label: "¿Mi certificado .p12 y su clave están seguros en Facturador ERP?"
+          content: "Sí. El certificado .p12 y la clave usada para firmar los XML se almacenan cifrados y nunca están expuestos. Además, la clave privada de cifrado rota periódicamente para reforzar la seguridad."
         - label: "¿Es compatible con farmacias, asaderos y equipos de punto de venta (POS)?"
           content: "Sí. El sistema soporta flujos de caja rápida, inventario y emisión electrónica compatible con impresoras térmicas de 58/80 mm y lectores de código de barras."
-        - label: "¿Puedo probar Facturador antes de contratar una licencia?"
+        - label: "¿Puedo probar Facturador ERP antes de contratar una licencia?"
           content: "Sí. Puedes acceder a la demo en facturador.clopezpro.com o enviarme tu consulta en el formulario de contacto para coordinar una demostración guiada."
     - title: "Desarrollo Freelance"
       questions:
@@ -187,23 +191,15 @@ faq:
 
 contact:
   badge: "Contacto Directo"
-  title: "Cuéntame qué necesitas y te respondo personalmente"
-  description: "Déjame tu nombre, un breve comentario y el medio por el cual prefieres que te contacte. Cotizaciones sin compromiso para firmas electrónicas, licencias de Facturador o desarrollo freelance."
+  title: "Cuéntame qué necesitas"
+  description: "Solicita tu cotización para firmas electrónicas, licencias oficiales de Facturador ERP o desarrollo freelance."
   responseNote: "Atención directa con Christian López — sin intermediarios ni bots."
-  services:
-    - "Firmas Electrónicas al instante (RUC 0931048003001)"
-    - "Licencias Facturador mensuales o anuales"
-    - "Desarrollo de sistemas freelance a medida"
   serviceOptions:
     - value: "firma"
       label: "Firma Electrónica"
-      description: "Persona Natural o Compañía, emisión al instante."
     - value: "facturador"
-      label: "Licencia Facturador"
-      description: "Plan mensual o anual adaptado a tu negocio."
+      label: "Facturador ERP"
     - value: "freelance"
-      label: "Proyecto Freelance"
-      description: "Software a medida, ERP, web o integración SRI."
+      label: "Desarrollo Freelance"
     - value: "otro"
       label: "Otra consulta"
-      description: "Asesoría técnica o información general."

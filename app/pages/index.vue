@@ -23,7 +23,7 @@ useSeoMeta({
 
 defineOgImage('HomePreview', {
   title: page.value?.title || 'Hola, soy Christian López, desarrollador de sistemas en Ecuador',
-  description: page.value?.description || 'Proveedor autorizado de Firmas Electrónicas (RUC 0931048003001), autor de Facturador y desarrollador freelance.',
+  description: page.value?.description || 'Proveedor autorizado de Firmas Electrónicas (RUC 0931048003001), autor y único distribuidor de Facturador ERP y desarrollador freelance.',
   avatar: '/dark-profile.png'
 })
 
@@ -75,14 +75,15 @@ useHead({
               'https://x.com/dev_clopez',
               'https://facturador.clopezpro.com'
             ],
-            'jobTitle': 'Desarrollador de Sistemas Freelance, Autor de Facturador y Proveedor Autorizado de Firmas Electrónicas',
-            'description': 'Christian Manuel López Camacho (RUC 0931048003001). Desarrollador fullstack de sistemas con más de 9 años de experiencia en Ecuador, proveedor autorizado de firmas electrónicas acreditadas por ARCOTEL, autor y distribuidor del sistema contable Facturador bajo resolución SRI No. NAC-DGERCGC26-00000027 y disponible para proyectos freelance.',
+            'jobTitle': 'Desarrollador de Sistemas Freelance, Autor y Único Distribuidor de Facturador ERP y Proveedor Autorizado de Firmas Electrónicas',
+            'description': 'Christian Manuel López Camacho (RUC 0931048003001). Desarrollador fullstack de sistemas con más de 9 años de experiencia en Ecuador, proveedor autorizado de firmas electrónicas acreditadas por ARCOTEL, autor y único distribuidor oficial de Facturador ERP bajo resolución SRI No. NAC-DGERCGC26-00000027 y disponible para proyectos freelance.',
             'knowsAbout': [
               'Firmas Electrónicas Ecuador',
               'Certificación Digital ARCOTEL',
               'Proveedor Autorizado RUC 0931048003001',
-              'Sistema Contable Facturador',
+              'Facturador ERP',
               'Facturación Electrónica SRI Ecuador',
+              'Plan de Contingencia Offline SRI',
               'Resolución No. NAC-DGERCGC26-00000027',
               'Desarrollo de Software Freelance',
               'Sistemas ERP y Software Contable',
@@ -93,7 +94,7 @@ useHead({
           {
             '@type': 'ProfessionalService',
             '@id': 'https://clopezpro.com/#service',
-            'name': 'Christian López — Firmas Electrónicas, Facturador SRI y Desarrollo Web',
+            'name': 'Christian López — Firmas Electrónicas, Facturador ERP y Desarrollo Web',
             'legalName': 'Christian Manuel López Camacho',
             'taxID': '0931048003001',
             'identifier': '0931048003001',
@@ -110,7 +111,7 @@ useHead({
               '@type': 'Country',
               'name': 'Ecuador'
             },
-            'description': 'Proveedor autorizado de firmas electrónicas al instante en Ecuador (ARCOTEL), autor y distribuidor del sistema contable Facturador (licencias mensuales o anuales) y desarrollo de sistemas freelance bajo el RUC 0931048003001.',
+            'description': 'Proveedor autorizado de firmas electrónicas al instante en Ecuador (ARCOTEL), autor y único distribuidor oficial de Facturador ERP (licencias mensuales o anuales con app de escritorio de contingencia) y desarrollo de sistemas freelance bajo el RUC 0931048003001.',
             'hasOfferCatalog': {
               '@type': 'OfferCatalog',
               'name': 'Servicios Profesionales en Ecuador',
@@ -129,10 +130,10 @@ useHead({
                   'url': 'https://clopezpro.com/facturador',
                   'itemOffered': {
                     '@type': 'SoftwareApplication',
-                    'name': 'Sistema Contable Facturador',
+                    'name': 'Facturador ERP',
                     'applicationCategory': 'BusinessApplication',
-                    'operatingSystem': 'Web',
-                    'description': 'Facturación electrónica directa al SRI (Res. NAC-DGERCGC26-00000027), inventario y POS con licencias mensuales o anuales.'
+                    'operatingSystem': 'Web, Windows (App de Escritorio de Contingencia)',
+                    'description': 'Facturación electrónica directa al SRI (Res. NAC-DGERCGC26-00000027), inventario, POS y plan de contingencia offline con licencias mensuales o anuales de distribución oficial exclusiva.'
                   }
                 },
                 {
@@ -150,9 +151,9 @@ useHead({
           {
             '@type': 'SoftwareApplication',
             '@id': 'https://facturador.clopezpro.com/#software',
-            'name': 'Facturador',
+            'name': 'Facturador ERP',
             'applicationCategory': 'BusinessApplication',
-            'operatingSystem': 'Web',
+            'operatingSystem': 'Web, Windows (App de Escritorio de Contingencia)',
             'url': 'https://facturador.clopezpro.com',
             'author': {
               '@id': 'https://clopezpro.com/#person'
@@ -163,7 +164,7 @@ useHead({
               'seller': {
                 '@id': 'https://clopezpro.com/#service'
               },
-              'description': 'Licencias mensuales o anuales del sistema contable Facturador para facturación electrónica directa ante el SRI, bajo cotización.'
+              'description': 'Licencias mensuales o anuales de Facturador ERP para facturación electrónica directa ante el SRI, distribución oficial exclusiva bajo el RUC 0931048003001 y aplicación de escritorio de contingencia offline.'
             }
           },
           ...(faqEntities.value.length

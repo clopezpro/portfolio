@@ -11,7 +11,7 @@ interface Props {
 
 withDefaults(defineProps<Props>(), {
   title: 'Hola, soy Christian López, desarrollador de sistemas en Ecuador',
-  description: 'Proveedor autorizado de Firmas Electrónicas (RUC 0931048003001), autor de Facturador y desarrollador freelance.',
+  description: 'Proveedor autorizado de Firmas Electrónicas (RUC 0931048003001), autor y único distribuidor de Facturador ERP y desarrollador freelance.',
   avatar: '/dark-profile.png'
 })
 </script>
@@ -87,7 +87,7 @@ withDefaults(defineProps<Props>(), {
       </svg>
       <span class="text-white font-semibold">Inicio</span>
       <span class="text-neutral-400 font-normal">Firmas</span>
-      <span class="text-neutral-400 font-normal">Facturador</span>
+      <span class="text-neutral-400 font-normal">Facturador ERP</span>
       <span class="text-neutral-400 font-normal">Freelance</span>
       <span class="text-neutral-400 font-normal">Contacto</span>
     </div>
@@ -129,7 +129,7 @@ withDefaults(defineProps<Props>(), {
 
         <div class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-neutral-900/90 border border-neutral-800 text-[16px] font-medium text-emerald-400">
           <span class="size-2.5 rounded-full bg-emerald-400" />
-          <span>Firmas &amp; Facturador</span>
+          <span>Firmas &amp; Facturador ERP</span>
         </div>
 
         <div class="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-950/70 border border-emerald-500/50 text-[16px] font-semibold text-emerald-300">

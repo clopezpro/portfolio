@@ -51,7 +51,7 @@ const plans = [
     description: 'Para representantes legales y miembros de empresa que requieren respaldo corporativo para facturación y gestiones empresariales.',
     features: [
       'Emisión ágil vinculada al RUC y razón social de la empresa',
-      'Compatible con Facturador, sistemas ERP y portales públicos',
+      'Compatible con Facturador ERP, otros sistemas ERP y portales públicos',
       'Vigencias de 1 a 5 años bajo cotización directa',
       'Soporte técnico en configuración en sistemas contables'
     ]
@@ -113,8 +113,8 @@ const faqItems = [
     content: 'Puedes solicitar tu firma electrónica con vigencia de 1, 2, 3, 4 o 5 años. Todas las cotizaciones se envían de forma directa y transparente según el tipo (Persona Natural o Compañía) y vigencia elegida.'
   },
   {
-    label: '¿Sirve la firma para facturar en el SRI y en el sistema Facturador?',
-    content: 'Sí. El certificado .p12 emitido cumple con el estándar XAdES-BES exigido por el Servicio de Rentas Internas (SRI) y se configura directamente en Facturador o en cualquier sistema compatible.'
+    label: '¿Sirve la firma para facturar en el SRI y en Facturador ERP?',
+    content: 'Sí. El certificado .p12 emitido cumple con el estándar XAdES-BES exigido por el Servicio de Rentas Internas (SRI) y se configura directamente en Facturador ERP o en cualquier sistema compatible.'
   }
 ]
 
@@ -215,7 +215,7 @@ useHead({
               variant="subtle"
               size="lg"
               icon="i-lucide-receipt"
-              label="Conocer sistema Facturador"
+              label="Conocer Facturador ERP"
             />
           </div>
 
@@ -435,13 +435,13 @@ useHead({
               aria-hidden="true"
             />
             <p class="text-sm text-toned">
-              ¿Necesitas también emitir facturas ante el SRI? Combina tu firma electrónica con el sistema contable <strong>Facturador</strong> (licencia mensual o anual) o explora desarrollo a medida.
+              ¿Necesitas también emitir facturas ante el SRI? Combina tu firma electrónica con el sistema contable <strong>Facturador ERP</strong> (licencia mensual o anual) o explora desarrollo a medida.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <UButton
               to="/facturador"
-              label="Ver Facturador"
+              label="Ver Facturador ERP"
               color="primary"
               variant="soft"
               trailingIcon="i-lucide-arrow-right"

@@ -9,7 +9,7 @@ export const navLinks: NavigationMenuItem[] = [{
   icon: 'i-lucide-signature',
   to: '/firma-electronica-ecuador'
 }, {
-  label: 'Facturador',
+  label: 'Facturador ERP',
   icon: 'i-lucide-receipt',
   to: '/facturador'
 }, {

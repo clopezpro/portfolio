@@ -1,6 +1,6 @@
-title: Facturador
-description: Sistema contable y de facturación electrónica de autoría propia con firma XAdES-BES e integración directa al SRI, gestión de clientes, inventario, punto de venta (POS), cuentas por cobrar y reportes. Desarrollado con Nuxt, TypeScript y MongoDB, multiempresa y multisucursal.
+title: Facturador ERP
+description: Sistema contable y de facturación electrónica de autoría propia y distribución oficial exclusiva (sin intermediarios), con firma XAdES-BES donde el certificado .p12 y su clave para firmar XML se almacenan cifrados sin exposición y con rotación periódica de la clave privada de cifrado. Incluye integración directa al SRI, gestión de clientes, inventario, punto de venta (POS), cuentas por cobrar, reportes y plan de contingencia con aplicación de escritorio offline que sincroniza automáticamente al volver el internet. Desarrollado con Nuxt, TypeScript y MongoDB, multiempresa y multisucursal.
 image: /facturador/pos-express.webp
 url: "https://facturador.clopezpro.com"
-tags: ["Facturador", "SRI Ecuador", "Contabilidad", "POS", "Licencia Mensual/Anual"]
+tags: ["Facturador ERP", "SRI Ecuador", "Contabilidad", "POS", "Contingencia Offline", "Licencia Mensual/Anual"]
 date: "2024"
