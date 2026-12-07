@@ -28,7 +28,7 @@ const strokeColor = computed(() => {
   if (props.color) {
     return props.color
   }
-  return colorMode.value === 'dark' ? 'rgba(156, 163, 175, 0.2)' : 'rgba(107, 114, 128, 0.25)'
+  return colorMode.value === 'dark' ? 'rgba(163, 163, 163, 0.16)' : 'rgba(107, 114, 128, 0.25)'
 })
 
 function initCanvas(canvas: HTMLCanvasElement, width: number, height: number) {
@@ -173,6 +173,10 @@ watch(() => [size.width, size.height], () => {
 /* watch(() => route.path, () => {
   startFn()
 }) */
+
+watch(() => colorMode.value, () => {
+  startFn()
+})
 
 onUnmounted(() => {
   if (cleanupRaf) {

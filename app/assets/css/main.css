@@ -3,14 +3,12 @@
 
 @source "../../../content/**/*";
 
-@theme static {
-  --font-sans: 'Geist', sans-serif;
-  --font-serif: 'DM Sans', serif;
-  --font-weight-normal: 400;
+@theme {
+  --font-sans: 'Inter', sans-serif;
 }
-
 :root {
   --ui-container: var(--container-4xl);
+  color-scheme: light dark;
 
   ::selection {
     color: #282a30;
@@ -18,10 +16,32 @@
   }
 }
 
+.light {
+  color-scheme: light;
+}
+
 .dark {
+  color-scheme: dark;
+  --ui-bg: #000000;
+  --ui-bg-muted: #0a0a0a;
+  --ui-bg-elevated: #111111;
+  --ui-bg-accented: #1c1c1c;
+  --ui-border: #262626;
+  --ui-border-muted: #1a1a1a;
+  --ui-border-accented: #3f3f46;
+  scrollbar-color: #525252 #000000;
+
   ::selection {
     color: #ffffff;
-    background-color: #474747;
+    background-color: #262626;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .dark {
+    --ui-border: #525252;
+    --ui-border-muted: #404040;
+    --ui-border-accented: #737373;
   }
 }
 
@@ -38,6 +58,8 @@
 #servicios,
 #firmas-electronicas,
 #facturador,
+#contingencia,
+#activacion,
 #desarrollo-freelance,
 #contacto {
   scroll-margin-top: 5.5rem;
@@ -140,4 +162,22 @@
   .site-header-nav a[aria-current="page"] {
     text-decoration: underline;
   }
+}
+:root {
+  --ui-radius: 0.5rem;
+}
+
+:root, .light {
+  --ui-bg: var(--ui-color-neutral-50);
+  --ui-bg-muted: var(--ui-color-neutral-100);
+  --ui-text-inverted: var(--ui-color-neutral-50);
+}
+
+.dark {
+  --ui-text-highlighted: var(--ui-color-neutral-50);
+  --ui-bg-inverted: var(--ui-color-neutral-50);
+  --ui-border-inverted: var(--ui-color-neutral-50);
+  --ui-bg: black;
+  --ui-bg-muted: var(--ui-color-neutral-800);
+  --ui-text-inverted: var(--ui-color-neutral-900);
 }
