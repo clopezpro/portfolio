@@ -15,7 +15,7 @@ export default defineAppConfig({
   },
   ui: {
     colors: {
-      primary: 'teal',
+      primary: 'green',
       neutral: 'zinc'
     },
     pageHero: {
