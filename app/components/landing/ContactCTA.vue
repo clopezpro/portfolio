@@ -8,12 +8,14 @@ interface TurnstileWindow extends Window {
   turnstile?: {
     render: (el: HTMLElement, options: {
       'sitekey': string
+      'action'?: string
       'callback': (token: string) => void
       'expired-callback'?: () => void
       'error-callback'?: () => void
       'theme'?: 'light' | 'dark' | 'auto'
     }) => string
     reset: (widgetId?: string) => void
+    remove?: (widgetId: string) => void
   }
 }
 
@@ -129,6 +131,14 @@ onMounted(() => {
   }
 })
 
+onBeforeUnmount(() => {
+  if (import.meta.client && turnstileWidgetId !== undefined) {
+    const win = window as TurnstileWindow
+    win.turnstile?.remove?.(turnstileWidgetId)
+    turnstileWidgetId = undefined
+  }
+})
+
 function initTurnstile(siteKey: string, container: HTMLElement) {
   const win = window as TurnstileWindow
   const renderWidget = () => {
@@ -137,6 +147,7 @@ function initTurnstile(siteKey: string, container: HTMLElement) {
     }
     turnstileWidgetId = win.turnstile.render(container, {
       'sitekey': siteKey,
+      'action': 'contact',
       'theme': 'auto',
       'callback': (token: string) => {
         turnstileToken.value = token
@@ -218,9 +229,17 @@ async function onSubmit(event: FormSubmitEvent<ContactFormData>) {
   submitSuccess.value = false
   serverError.value = ''
   showMailtoFallback.value = false
+
+  if (runtimeConfig.public.turnstileSiteKey && !turnstileToken.value) {
+    serverError.value = 'Completa la verificación de seguridad antes de enviar tu consulta.'
+    return
+  }
+
   isSubmitting.value = true
+  let attemptedFetch = false
 
   try {
+    attemptedFetch = true
     await $fetch('/api/contact', {
       method: 'POST',
       body: {
@@ -238,21 +257,23 @@ async function onSubmit(event: FormSubmitEvent<ContactFormData>) {
     formState.contact = ''
     formState.message = ''
     formState.website = ''
-    turnstileToken.value = ''
     formRef.value?.clear()
-
-    if (import.meta.client && turnstileWidgetId !== undefined) {
-      const win = window as TurnstileWindow
-      win.turnstile?.reset(turnstileWidgetId)
-    }
   } catch (err: unknown) {
     const fetchErr = err as {
+      statusCode?: number
+      response?: { status?: number }
       data?: { message?: string }
     }
-    showMailtoFallback.value = true
+    const status = fetchErr?.statusCode ?? fetchErr?.response?.status
+    showMailtoFallback.value = status !== 400 && status !== 403
     serverError.value = fetchErr?.data?.message || 'No fue posible enviar tu consulta automáticamente en este momento. Puedes enviarla directamente a clopezpro@outlook.com.'
   } finally {
     isSubmitting.value = false
+    if (attemptedFetch && import.meta.client && turnstileWidgetId !== undefined) {
+      turnstileToken.value = ''
+      const win = window as TurnstileWindow
+      win.turnstile?.reset(turnstileWidgetId)
+    }
   }
 }
 
