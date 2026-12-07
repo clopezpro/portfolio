@@ -1,5 +1,14 @@
 import type { ContactServiceId } from '#shared/types/contact'
-import { CONTACT_SERVICE_LABELS, isValidEmail, validateContactInput } from '#shared/utils/contact'
+import { CONTACT_SERVICE_LABELS, validateContactInput } from '#shared/utils/contact'
+
+const TURNSTILE_EXPECTED_ACTION = 'contact'
+
+interface TurnstileVerifyResponse {
+  'success'?: boolean
+  'action'?: string
+  'hostname'?: string
+  'error-codes'?: string[]
+}
 
 interface ContactPayload {
   name?: unknown
@@ -40,15 +49,6 @@ function isRateLimited(ip: string): boolean {
   recent.push(now)
   rateLimitStore.set(ip, recent)
   return false
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll('\'', '&#39;')
 }
 
 function isSafeHttpsUrl(value: string): boolean {
@@ -157,7 +157,7 @@ export default defineEventHandler(async (event) => {
       = (typeof body.turnstileToken === 'string' ? body.turnstileToken.trim() : '')
         || (typeof body['cf-turnstile-response'] === 'string' ? body['cf-turnstile-response'].trim() : '')
 
-    if (!token) {
+    if (!token || token.length > 2048) {
       if (wantsHtml) {
         return sendRedirect(event, '/?contacto=invalido#contacto', 303)
       }
@@ -168,24 +168,55 @@ export default defineEventHandler(async (event) => {
       })
     }
 
+    const rawHostnames = (config.turnstileHostnames || '').trim()
+    const defaultHostnames = import.meta.dev
+      ? ['localhost', '127.0.0.1']
+      : ['clopezpro.com', 'www.clopezpro.com']
+    const expectedHostnames = new Set(
+      (rawHostnames ? rawHostnames.split(',') : defaultHostnames)
+        .map(hostname => hostname.trim().toLowerCase())
+        .filter(Boolean)
+    )
+
+    if (expectedHostnames.size === 0) {
+      if (wantsHtml) {
+        return sendRedirect(event, '/?contacto=invalido#contacto', 303)
+      }
+      throw createError({
+        statusCode: 403,
+        statusMessage: 'Forbidden',
+        data: { message: 'No se pudo validar la verificación anti-bot. Inténtalo nuevamente.' }
+      })
+    }
+
     try {
+      const verifyBody = new URLSearchParams({
+        secret: config.turnstileSecretKey,
+        response: token
+      })
+      if (ip !== 'unknown') {
+        verifyBody.set('remoteip', ip)
+      }
+
       const verifyResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(6000),
-        body: JSON.stringify({
-          secret: config.turnstileSecretKey,
-          response: token,
-          remoteip: ip !== 'unknown' ? ip : undefined
-        })
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        signal: AbortSignal.timeout(10_000),
+        body: verifyBody
       })
-      const verifyResult = await verifyResponse.json() as { success?: boolean }
-      if (!verifyResponse.ok || !verifyResult.success) {
+      const verifyResult = (verifyResponse.ok ? await verifyResponse.json() : null) as TurnstileVerifyResponse | null
+      if (
+        !verifyResponse.ok
+        || verifyResult?.success !== true
+        || verifyResult.action !== TURNSTILE_EXPECTED_ACTION
+        || typeof verifyResult.hostname !== 'string'
+        || !expectedHostnames.has(verifyResult.hostname.toLowerCase())
+      ) {
         if (wantsHtml) {
           return sendRedirect(event, '/?contacto=invalido#contacto', 303)
         }
         throw createError({
-          statusCode: 400,
+          statusCode: 403,
           statusMessage: 'Verificación inválida',
           data: { message: 'No se pudo validar la verificación anti-bot. Inténtalo nuevamente.' }
         })
@@ -205,11 +236,10 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  const hasResend = Boolean(config.resendApiKey)
   const hasTelegram = Boolean(config.telegramBotToken && config.telegramChatId)
   const hasWebhook = isSafeHttpsUrl(config.contactWebhookUrl)
 
-  if (!hasResend && !hasTelegram && !hasWebhook) {
+  if (!hasTelegram && !hasWebhook) {
     if (wantsHtml) {
       return sendRedirect(event, '/?contacto=error#contacto', 303)
     }
@@ -240,47 +270,6 @@ export default defineEventHandler(async (event) => {
 
   const deliveries: Promise<unknown>[] = []
 
-  if (hasResend) {
-    const html = `
-      <div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;margin:0 auto;color:#18181b;">
-        <h2 style="margin:0 0 12px;color:#059669;">Nueva consulta desde clopezpro.com</h2>
-        <p style="margin:0 0 8px;"><strong>Servicio:</strong> ${escapeHtml(serviceLabel)}</p>
-        <p style="margin:0 0 8px;"><strong>Nombre:</strong> ${escapeHtml(name)}</p>
-        <p style="margin:0 0 8px;"><strong>Contacto del cliente:</strong> ${escapeHtml(contact)}</p>
-        <p style="margin:0 0 16px;"><strong>Fecha (UTC):</strong> ${escapeHtml(timestamp)}</p>
-        <div style="padding:14px 16px;border-radius:8px;background:#f4f4f5;white-space:pre-wrap;">${escapeHtml(message)}</div>
-      </div>
-    `
-
-    const payload: Record<string, unknown> = {
-      from: config.resendFromEmail,
-      to: [config.contactToEmail],
-      subject: `[clopezpro.com] ${serviceLabel} — ${name}`,
-      text: plainText,
-      html
-    }
-    if (isValidEmail(contact)) {
-      payload.reply_to = contact
-    }
-
-    deliveries.push(
-      fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${config.resendApiKey}`,
-          'Content-Type': 'application/json'
-        },
-        signal: AbortSignal.timeout(8000),
-        body: JSON.stringify(payload)
-      }).then(async (res) => {
-        if (!res.ok) {
-          const text = await res.text().catch(() => '')
-          throw new Error(`Resend HTTP ${res.status}: ${text}`)
-        }
-      })
-    )
-  }
-
   if (hasTelegram) {
     deliveries.push(
       fetch(`https://api.telegram.org/bot${config.telegramBotToken}/sendMessage`, {
@@ -289,12 +278,13 @@ export default defineEventHandler(async (event) => {
         signal: AbortSignal.timeout(8000),
         body: JSON.stringify({
           chat_id: config.telegramChatId,
-          text: plainText
+          text: plainText,
+          link_preview_options: { is_disabled: true }
         })
       }).then(async (res) => {
-        if (!res.ok) {
-          const text = await res.text().catch(() => '')
-          throw new Error(`Telegram HTTP ${res.status}: ${text}`)
+        const telegramData = await res.json().catch(() => null) as { ok?: boolean, description?: string } | null
+        if (!res.ok || !telegramData?.ok) {
+          throw new Error(`Telegram HTTP ${res.status}: ${telegramData?.description || 'error'}`)
         }
       })
     )
@@ -327,7 +317,10 @@ export default defineEventHandler(async (event) => {
   const anySucceeded = results.some(result => result.status === 'fulfilled')
 
   if (!anySucceeded) {
-    console.error('Contact delivery failed:', results)
+    const sanitizedErrors = results
+      .filter((r): r is PromiseRejectedResult => r.status === 'rejected')
+      .map(r => (r.reason instanceof Error ? r.reason.message : 'Unknown error').replaceAll(config.telegramBotToken || '__NONE__', '[REDACTED]'))
+    console.error('Contact delivery failed:', sanitizedErrors)
     if (wantsHtml) {
       return sendRedirect(event, '/?contacto=error#contacto', 303)
     }

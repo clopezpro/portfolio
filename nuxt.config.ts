@@ -24,13 +24,11 @@ export default defineNuxtConfig({
     }
   },
   runtimeConfig: {
-    contactToEmail: process.env.CONTACT_TO_EMAIL || 'clopezpro@outlook.com',
-    resendApiKey: process.env.RESEND_API_KEY || '',
-    resendFromEmail: process.env.RESEND_FROM_EMAIL || 'Contacto Web <onboarding@resend.dev>',
     telegramBotToken: process.env.TELEGRAM_BOT_TOKEN || '',
     telegramChatId: process.env.TELEGRAM_CHAT_ID || '',
     contactWebhookUrl: process.env.CONTACT_WEBHOOK_URL || '',
     turnstileSecretKey: process.env.TURNSTILE_SECRET_KEY || '',
+    turnstileHostnames: process.env.TURNSTILE_HOSTNAMES || '',
     public: {
       turnstileSiteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || ''
     }
