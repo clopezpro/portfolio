@@ -137,15 +137,6 @@ export default defineContentConfig({
           bundleNote: z.string().optional(),
           ctaLinks: z.array(createButtonSchema()).optional()
         }).optional(),
-        clients: z.object({
-          title: z.string(),
-          description: z.string().optional(),
-          items: z.array(z.object({
-            name: z.string(),
-            description: z.string(),
-            logo: z.string().optional()
-          }))
-        }).optional(),
         blog: z.object({
           title: z.string(),
           description: z.string().optional()

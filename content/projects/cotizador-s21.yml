@@ -1,5 +1,0 @@
-title: Cotizador S21
-description: Aplicación web con WebSockets y buscador ultrarrápido que genera cotizaciones instantáneas para agilizar la atención en ventas, diseñada a medida para la compañía Electrónica Siglo 21.
-image: https://res.cloudinary.com/facturador/image/upload/v1781036373/profolio/cotizador-siglo-21_updjfv.webp
-tags: ["Cotizador", "Siglo 21", "WebSockets", "Sistema a medida", "Nuxt.js"]
-date: "2023"

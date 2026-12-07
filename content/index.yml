@@ -96,39 +96,15 @@ experience:
     - date: "2023"
       position: "Desarrollo de Software a Medida —"
       company:
-        name: "Cotizador S21 para Electrónica Siglo 21"
+        name: "Cotizador Web en Tiempo Real para Distribuidora Tecnológica"
         logo: "i-lucide-zap"
         color: "#0ea5e9"
     - date: "2018 - 2022"
       position: "Desarrollo ERP y Sistemas Contables —"
       company:
-        name: "ERP OSARA (Intertubep S.A.) y proyectos con CodePlus / Grupo Meraki"
-        url: "https://www.intertubep.com.ec"
+        name: "ERP OSARA (Sector Industrial) y proyectos con CodePlus / Grupo Meraki"
         logo: "i-lucide-building-2"
         color: "#6366f1"
-
-clients:
-  title: "Negocios que confían en mis sistemas"
-  description: "Empresas y comercios en Ecuador operando con soluciones de facturación, inventario y software a medida."
-  items:
-    - name: "LP Motos Sport"
-      description: "Venta de repuestos de moto"
-      logo: "https://res.cloudinary.com/facturador/image/upload/v1780629600/developer/facturador/0702099318001/logo_001.webp"
-    - name: "Dylan Store"
-      description: "Venta de ropa deportiva"
-      logo: "https://res.cloudinary.com/facturador/image/upload/v1743351119/developer/facturador/0955267802001/logo_001.webp"
-    - name: "Electrónica Siglo 21"
-      description: "Distribuidora de tecnología"
-      logo: "/clients/electronica-siglo-21.png"
-    - name: "Expotuna"
-      description: "Camaronera"
-      logo: "/clients/expotuna.png"
-    - name: "Ferriagro"
-      description: "Venta de productos agrícolas"
-      logo: "https://res.cloudinary.com/facturador/image/upload/v1744855613/developer/facturador/0921704565001/logo_001.webp"
-    - name: "AnderMotor's"
-      description: "Repuestos, lubricantes y taller de motos"
-      logo: "/clients/andermotors.jpg"
 
 testimonials:
   - quote: "Christian me ayudó con la implementación del sistema contable, nóminas y cobranza en la empresa INTERTUBEP S.A."

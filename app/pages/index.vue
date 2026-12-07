@@ -196,16 +196,6 @@ useHead({
     </Motion>
 
     <Motion
-      v-if="page.clients"
-      :initial="{ opacity: 0, transform: 'translateY(24px)' }"
-      :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
-      :transition="{ duration: 0.6, ease: 'easeOut' }"
-      :inViewOptions="{ once: true }"
-    >
-      <LandingClients :clients="page.clients" />
-    </Motion>
-
-    <Motion
       :initial="{ opacity: 0, transform: 'translateY(24px)' }"
       :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
       :transition="{ duration: 0.6, ease: 'easeOut' }"

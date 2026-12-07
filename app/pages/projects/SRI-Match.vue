@@ -6,42 +6,10 @@ definePageMeta({
   ]
 })
 
-const destinationUrl = 'https://expotuna.clopezpro.com/'
-const countdown = ref(4)
-let timer: ReturnType<typeof setInterval> | null = null
-
 useSeoMeta({
-  title: 'Página Reubicada | SRI-MATCH',
-  description: 'Esta herramienta fue movida a su nuevo enlace oficial https://expotuna.clopezpro.com/',
+  title: 'SRI-MATCH | Acceso Privado',
+  description: 'SRI-MATCH es una herramienta web para consulta y descarga masiva de comprobantes electrónicos ante el SRI operada en entorno privado.',
   robots: 'noindex, follow'
-})
-
-useHead({
-  meta: [
-    {
-      'http-equiv': 'refresh',
-      'content': `4;url=${destinationUrl}`
-    }
-  ]
-})
-
-onMounted(() => {
-  timer = setInterval(() => {
-    if (countdown.value > 1) {
-      countdown.value--
-    } else {
-      if (timer) {
-        clearInterval(timer)
-      }
-      navigateTo(destinationUrl, { external: true })
-    }
-  }, 1000)
-})
-
-onUnmounted(() => {
-  if (timer) {
-    clearInterval(timer)
-  }
 })
 </script>
 
@@ -62,8 +30,9 @@ onUnmounted(() => {
         >
           <div class="p-3 rounded-full bg-primary/10 text-primary">
             <UIcon
-              name="i-lucide-external-link"
+              name="i-lucide-lock"
               class="size-8"
+              aria-hidden="true"
             />
           </div>
 
@@ -72,35 +41,23 @@ onUnmounted(() => {
               color="primary"
               variant="subtle"
               size="sm"
-            >
-              Página Reubicada
-            </UBadge>
+              label="Acceso Privado"
+            />
             <h1 class="text-xl sm:text-2xl font-bold text-highlighted">
-              El sistema SRI-MATCH fue movido a un nuevo enlace
+              SRI-MATCH opera en entorno privado
             </h1>
             <p class="text-sm text-muted leading-relaxed max-w-md mx-auto">
-              Esta aplicación ahora se encuentra implementada en su nueva dirección oficial:
-              <span class="font-semibold text-highlighted">expotuna.clopezpro.com</span>.
+              Esta herramienta para consulta y descarga masiva de comprobantes electrónicos ante el SRI está disponible únicamente bajo acceso privado.
             </p>
-          </div>
-
-          <div class="flex items-center gap-2 text-xs text-muted font-medium py-1 px-3 rounded-full bg-elevated">
-            <UIcon
-              name="i-lucide-refresh-cw"
-              class="size-3.5 animate-spin text-primary"
-            />
-            <span>Redirigiendo automáticamente en {{ countdown }} segundos...</span>
           </div>
 
           <div class="flex flex-col sm:flex-row items-center gap-3 w-full justify-center pt-2">
             <UButton
-              :to="destinationUrl"
-              target="_self"
+              to="/#contacto"
               color="primary"
               size="lg"
-              label="Ir al nuevo enlace ahora"
-              icon="i-lucide-arrow-right"
-              trailing
+              label="Solicitar información"
+              icon="i-lucide-send"
               class="w-full sm:w-auto"
             />
             <UButton
