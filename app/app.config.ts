@@ -1,3 +1,9 @@
+const primarySoftSurface = 'bg-primary-400/20 text-primary-800 dark:bg-primary-400/15 dark:text-primary-400'
+const primarySoftHover = 'hover:bg-primary-400/30 active:bg-primary-400/30 dark:hover:bg-primary-400/25 dark:active:bg-primary-400/25'
+const primarySoftDisabled = 'disabled:bg-primary-400/20 aria-disabled:bg-primary-400/20 dark:disabled:bg-primary-400/15 dark:aria-disabled:bg-primary-400/15'
+const primarySubtleRing = 'ring ring-inset ring-primary-500/35 dark:ring-primary-400/30'
+const primaryOutlineRing = 'ring ring-inset ring-primary-600/50 dark:ring-primary/50'
+
 export default defineAppConfig({
   global: {
     picture: {
@@ -17,6 +23,74 @@ export default defineAppConfig({
     colors: {
       primary: 'green',
       neutral: 'zinc'
+    },
+    button: {
+      compoundVariants: [
+        {
+          color: 'primary',
+          variant: 'solid',
+          class: 'bg-primary-400 text-neutral-950 hover:bg-primary-500 active:bg-primary-500 dark:hover:bg-primary-300 dark:active:bg-primary-300 disabled:bg-primary-400 aria-disabled:bg-primary-400 outline-primary/25 focus-visible:outline-3'
+        },
+        {
+          color: 'primary',
+          variant: 'outline',
+          class: `${primaryOutlineRing} text-primary hover:bg-primary-400/15 active:bg-primary-400/15 dark:hover:bg-primary/10 dark:active:bg-primary/10 disabled:bg-transparent aria-disabled:bg-transparent dark:disabled:bg-transparent dark:aria-disabled:bg-transparent outline-primary/25 focus-visible:outline-3 focus-visible:ring-primary`
+        },
+        {
+          color: 'primary',
+          variant: 'soft',
+          class: `${primarySoftSurface} ${primarySoftHover} ${primarySoftDisabled} outline-primary/25 focus-visible:outline-3`
+        },
+        {
+          color: 'primary',
+          variant: 'subtle',
+          class: `${primarySoftSurface} ${primarySubtleRing} ${primarySoftHover} ${primarySoftDisabled} outline-primary/25 focus-visible:outline-3 focus-visible:ring-primary`
+        },
+        {
+          color: 'primary',
+          variant: 'ghost',
+          class: 'text-primary hover:bg-primary-400/15 active:bg-primary-400/15 dark:hover:bg-primary/10 dark:active:bg-primary/10 outline-primary/25 focus-visible:outline-3 disabled:bg-transparent aria-disabled:bg-transparent dark:disabled:bg-transparent dark:aria-disabled:bg-transparent'
+        }
+      ]
+    },
+    badge: {
+      compoundVariants: [
+        {
+          color: 'primary',
+          variant: 'solid',
+          class: 'bg-primary-400 text-neutral-950'
+        },
+        {
+          color: 'primary',
+          variant: 'outline',
+          class: `text-primary ${primaryOutlineRing}`
+        },
+        {
+          color: 'primary',
+          variant: 'soft',
+          class: primarySoftSurface
+        },
+        {
+          color: 'primary',
+          variant: 'subtle',
+          class: `${primarySoftSurface} ${primarySubtleRing}`
+        }
+      ]
+    },
+    tabs: {
+      compoundVariants: [
+        {
+          color: 'primary',
+          variant: 'pill',
+          class: {
+            indicator: 'bg-primary-400',
+            trigger: [
+              'data-[state=active]:text-neutral-950 outline-primary/25 focus-visible:outline-3',
+              'in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:before:bg-primary-400'
+            ]
+          }
+        }
+      ]
     },
     pageHero: {
       slots: {

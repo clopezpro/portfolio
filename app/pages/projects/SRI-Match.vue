@@ -28,7 +28,7 @@ useSeoMeta({
             body: 'p-6 sm:p-8 flex flex-col items-center gap-5'
           }"
         >
-          <div class="p-3 rounded-full bg-primary/10 text-primary">
+          <div class="p-3 rounded-full primary-soft">
             <UIcon
               name="i-lucide-lock"
               class="size-8"

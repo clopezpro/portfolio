@@ -96,7 +96,7 @@ defineProps<{
         >
           <template #body>
             <div class="flex items-start gap-3">
-              <div class="size-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+              <div class="size-9 rounded-lg primary-soft flex items-center justify-center shrink-0 mt-0.5">
                 <UIcon
                   :name="pillar.icon"
                   class="size-4.5"

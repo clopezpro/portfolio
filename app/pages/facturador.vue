@@ -327,7 +327,7 @@ useHead({
           >
             <template #header>
               <div class="flex items-center justify-between gap-2 w-full">
-                <div class="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                <div class="size-10 rounded-lg primary-soft flex items-center justify-center shrink-0">
                   <UIcon
                     :name="plan.icon"
                     class="size-5"
@@ -413,7 +413,7 @@ useHead({
             <template #header>
               <div class="flex items-center justify-between gap-2 w-full">
                 <div class="flex items-center gap-2.5">
-                  <div class="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <div class="size-10 rounded-lg primary-soft flex items-center justify-center shrink-0">
                     <UIcon
                       :name="item.icon"
                       class="size-5"
@@ -479,7 +479,7 @@ useHead({
           >
             <template #body>
               <div class="flex items-start gap-3">
-                <div class="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                <div class="size-10 rounded-lg primary-soft flex items-center justify-center shrink-0">
                   <UIcon
                     :name="cap.icon"
                     class="size-5"
@@ -519,7 +519,7 @@ useHead({
         :transition="{ duration: 0.4, ease: 'easeOut' }"
         :inViewOptions="{ once: true }"
       >
-        <div class="mt-8 rounded-xl border border-primary/30 bg-primary/5 p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="mt-8 rounded-xl border primary-callout p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div class="flex items-start sm:items-center gap-3">
             <UIcon
               name="i-lucide-signature"

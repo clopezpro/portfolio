@@ -184,7 +184,7 @@ function goNext() {
         >
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start gap-3">
-              <div class="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <div class="size-10 rounded-lg primary-soft flex items-center justify-center shrink-0">
                 <UIcon
                   :name="currentStep.icon"
                   class="size-5"
@@ -225,7 +225,7 @@ function goNext() {
             >
               <div class="flex-1 rounded-xl border border-default bg-elevated/50 p-4 space-y-1.5">
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-primary/15 text-primary font-mono text-xs font-semibold">
+                  <span class="px-2 py-0.5 rounded-md primary-soft font-mono text-xs font-semibold">
                     {{ node.code }}
                   </span>
                   <h4 class="text-sm font-semibold text-highlighted">

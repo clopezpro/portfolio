@@ -249,7 +249,7 @@ useHead({
           >
             <template #body>
               <div class="flex items-start gap-3">
-                <div class="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                <div class="size-10 rounded-lg primary-soft flex items-center justify-center shrink-0">
                   <UIcon
                     :name="item.icon"
                     class="size-5"
@@ -386,7 +386,7 @@ useHead({
             :inViewOptions="{ once: true }"
             class="w-full rounded-xl border border-default/60 bg-elevated/30 p-5 flex items-start gap-3"
           >
-            <span class="size-7 rounded-full bg-primary/15 text-primary font-bold text-sm flex items-center justify-center shrink-0">
+            <span class="size-7 rounded-full primary-soft font-bold text-sm flex items-center justify-center shrink-0">
               {{ item.step }}
             </span>
             <div class="space-y-1">

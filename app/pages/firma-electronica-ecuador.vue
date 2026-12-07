@@ -267,7 +267,7 @@ useHead({
           >
             <template #header>
               <div class="flex items-center justify-between gap-2 w-full">
-                <div class="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                <div class="size-10 rounded-lg primary-soft flex items-center justify-center shrink-0">
                   <UIcon
                     :name="plan.icon"
                     class="size-5"
@@ -350,7 +350,7 @@ useHead({
             <template #body>
               <div class="space-y-4">
                 <div class="flex items-center gap-2.5">
-                  <div class="size-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <div class="size-9 rounded-lg primary-soft flex items-center justify-center shrink-0">
                     <UIcon
                       :name="group.icon"
                       class="size-4.5"
@@ -406,7 +406,7 @@ useHead({
             :inViewOptions="{ once: true }"
             class="w-full rounded-xl border border-default/60 bg-elevated/30 p-5 flex items-start gap-3"
           >
-            <span class="size-7 rounded-full bg-primary/15 text-primary font-bold text-sm flex items-center justify-center shrink-0">
+            <span class="size-7 rounded-full primary-soft font-bold text-sm flex items-center justify-center shrink-0">
               {{ item.step }}
             </span>
             <div class="space-y-1">
@@ -427,7 +427,7 @@ useHead({
         :transition="{ duration: 0.4, ease: 'easeOut' }"
         :inViewOptions="{ once: true }"
       >
-        <div class="mt-8 rounded-xl border border-primary/30 bg-primary/5 p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="mt-8 rounded-xl border primary-callout p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div class="flex items-start sm:items-center gap-3">
             <UIcon
               name="i-lucide-sparkles"

@@ -43,7 +43,7 @@ const { goToContact } = useContactIntent()
         >
           <template #header>
             <div class="flex items-center justify-between gap-2 w-full">
-              <div class="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <div class="size-10 rounded-lg primary-soft flex items-center justify-center shrink-0">
                 <UIcon
                   :name="item.icon"
                   class="size-5"

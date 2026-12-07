@@ -6,8 +6,23 @@
 @theme {
   --font-sans: 'Inter', sans-serif;
 }
+
+@theme static {
+  --color-green-50: #EFFDF5;
+  --color-green-100: #D9FBE8;
+  --color-green-200: #B3F5D1;
+  --color-green-300: #75EDAE;
+  --color-green-400: #00DC82;
+  --color-green-500: #00C16A;
+  --color-green-600: #00A155;
+  --color-green-700: #007F45;
+  --color-green-800: #016538;
+  --color-green-900: #0A5331;
+  --color-green-950: #052E16;
+}
 :root {
   --ui-container: var(--container-4xl);
+  --ui-radius: 0.5rem;
   color-scheme: light dark;
 
   ::selection {
@@ -16,19 +31,34 @@
   }
 }
 
+:root,
+.light {
+  --ui-primary: var(--ui-color-primary-700);
+  --ui-success: var(--ui-color-success-700);
+  --ui-bg: #ffffff;
+  --ui-bg-muted: var(--ui-color-neutral-50);
+  --ui-text-inverted: #ffffff;
+}
+
 .light {
   color-scheme: light;
 }
 
 .dark {
   color-scheme: dark;
+  --ui-primary: var(--ui-color-primary-400);
+  --ui-success: var(--ui-color-success-400);
+  --ui-text-highlighted: var(--ui-color-neutral-50);
+  --ui-text-inverted: var(--ui-color-neutral-900);
   --ui-bg: #000000;
   --ui-bg-muted: #0a0a0a;
   --ui-bg-elevated: #111111;
   --ui-bg-accented: #1c1c1c;
+  --ui-bg-inverted: var(--ui-color-neutral-50);
   --ui-border: #262626;
   --ui-border-muted: #1a1a1a;
   --ui-border-accented: #3f3f46;
+  --ui-border-inverted: var(--ui-color-neutral-50);
   scrollbar-color: #525252 #000000;
 
   ::selection {
@@ -163,21 +193,23 @@
     text-decoration: underline;
   }
 }
-:root {
-  --ui-radius: 0.5rem;
+
+.primary-soft {
+  background-color: color-mix(in oklab, var(--ui-color-primary-400) 20%, transparent);
+  color: var(--ui-color-primary-800);
 }
 
-:root, .light {
-  --ui-bg: var(--ui-color-neutral-50);
-  --ui-bg-muted: var(--ui-color-neutral-100);
-  --ui-text-inverted: var(--ui-color-neutral-50);
+.dark .primary-soft {
+  background-color: color-mix(in oklab, var(--ui-color-primary-400) 15%, transparent);
+  color: var(--ui-color-primary-400);
 }
 
-.dark {
-  --ui-text-highlighted: var(--ui-color-neutral-50);
-  --ui-bg-inverted: var(--ui-color-neutral-50);
-  --ui-border-inverted: var(--ui-color-neutral-50);
-  --ui-bg: black;
-  --ui-bg-muted: var(--ui-color-neutral-800);
-  --ui-text-inverted: var(--ui-color-neutral-900);
+.primary-callout {
+  border-color: color-mix(in oklab, var(--ui-color-primary-500) 35%, transparent);
+  background-color: color-mix(in oklab, var(--ui-color-primary-400) 12%, transparent);
+}
+
+.dark .primary-callout {
+  border-color: color-mix(in oklab, var(--ui-color-primary-400) 30%, transparent);
+  background-color: color-mix(in oklab, var(--ui-color-primary-400) 8%, transparent);
 }
