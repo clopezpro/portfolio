@@ -4,9 +4,9 @@
 @source "../../../content/**/*";
 
 @theme static {
-   --font-sans: 'Geist', sans-serif;
-   --font-serif: 'DM Sans', serif;
-   --font-weight-normal: 600;
+  --font-sans: 'Geist', sans-serif;
+  --font-serif: 'DM Sans', serif;
+  --font-weight-normal: 400;
 }
 
 :root {
@@ -19,10 +19,125 @@
 }
 
 .dark {
-    /* --ui-bg: black; */
-
   ::selection {
     color: #ffffff;
     background-color: #474747;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .motion-ping {
+    animation: ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+#servicios,
+#firmas-electronicas,
+#facturador,
+#desarrollo-freelance,
+#contacto {
+  scroll-margin-top: 5.5rem;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 60;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--ui-primary);
+  color: var(--ui-bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+}
+
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 520px;
+}
+
+.contact-form :where(input, textarea) {
+  font-size: max(1rem, 1em);
+  min-block-size: 48px;
+}
+
+@media (pointer: coarse) {
+  .contact-form :where(input, textarea) {
+    min-block-size: 52px;
+  }
+}
+
+.contact-form :where(input, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--ui-error);
+}
+
+.contact-form :where(input, textarea):is(:user-valid, .user-valid-fallback) {
+  border-color: var(--ui-success);
+}
+
+.app-breadcrumb > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.app-breadcrumb > ol > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.app-breadcrumb > ol > li + li::before {
+  content: "/" / "";
+  color: var(--ui-text-dimmed);
+}
+
+.app-breadcrumb > ol > li > a:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+.app-breadcrumb > ol > li > a[aria-current="page"] {
+  font-weight: 600;
+  color: var(--ui-text-highlighted);
+}
+
+.site-header-nav a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.35rem;
+  text-decoration-thickness: 2px;
+}
+
+@media (forced-colors: active) {
+  .app-breadcrumb > ol > li > a[aria-current="page"],
+  .site-header-nav a[aria-current="page"] {
+    text-decoration: underline;
   }
 }

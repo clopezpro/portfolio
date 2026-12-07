@@ -3,7 +3,14 @@
 
 <template>
   <div class="lg:p-1">
-    <UContainer class="rounded-2xl dark:border-muted border-accented  pt-10">
+    <a
+      href="#main-content"
+      class="visually-hidden skip-link"
+    >
+      Ir al contenido principal
+    </a>
+
+    <UContainer class="rounded-2xl dark:border-muted border-accented pt-10">
       <AppHeader :links="navLinks" />
       <slot />
       <AppFooter />

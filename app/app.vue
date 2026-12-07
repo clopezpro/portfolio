@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { es } from '@nuxt/ui/locale'
+
 const colorMode = useColorMode()
 
 const color = computed(() => colorMode.value === 'dark' ? '#020618' : 'white')
@@ -17,13 +19,14 @@ useHead({
     { rel: 'manifest', href: '/site.webmanifest' }
   ],
   htmlAttrs: {
-    lang: 'es'
+    lang: 'es-EC'
   }
 })
 
 useSeoMeta({
   titleTemplate: '%s | Christian López',
-  ogSiteName: 'Dev Christian López',
+  ogSiteName: 'Christian López — Firmas Electrónicas, Facturador SRI y Desarrollo Web',
+  ogLocale: 'es_EC',
   twitterCard: 'summary_large_image'
 })
 
@@ -47,23 +50,32 @@ const [{ data: navigation }, { data: files }] = await Promise.all([
 </script>
 
 <template>
-  <UApp class="relative isolate">
+  <UApp
+    :locale="es"
+    class="relative isolate"
+  >
     <ClientOnly>
       <Plum />
     </ClientOnly>
 
-    <NuxtLayout>
-      <UMain class="relative">
-        <NuxtPage />
-      </UMain>
-    </NuxtLayout>
+    <MotionConfig reducedMotion="user">
+      <NuxtLayout>
+        <UMain
+          id="main-content"
+          tabindex="-1"
+          class="relative focus:outline-none"
+        >
+          <NuxtPage />
+        </UMain>
+      </NuxtLayout>
+    </MotionConfig>
 
     <ClientOnly>
       <LazyUContentSearch
         :files="files"
         :navigation="navigation"
         shortcut="meta_k"
-        :links="navLinks"
+        :links="searchLinks"
         :fuse="{ resultLimit: 42 }"
       />
     </ClientOnly>
