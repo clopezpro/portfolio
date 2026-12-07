@@ -3,11 +3,14 @@ export default defineAppConfig({
     picture: {
       dark: 'https://res.cloudinary.com/facturador/image/upload/v1780706048/profolio/dark-christian-lopez_imbrls.webp',
       light: 'https://res.cloudinary.com/facturador/image/upload/v1780706047/profolio/light-christian-lopez_gwsfu0.webp',
-      alt: 'Christian Lopez Perfil'
+      alt: 'Christian Manuel López Camacho — Perfil'
     },
-    meetingLink: 'https://cal.com/clopezpro',
+    legalName: 'Christian Manuel López Camacho',
+    ruc: '0931048003001',
+    location: 'Ecuador',
+    signaturePartner: 'Entidad certificadora acreditada por ARCOTEL',
+    sriResolution: 'No. NAC-DGERCGC26-00000027',
     email: 'clopezpro@outlook.com',
-    whatsapp: '59361255848',
     available: true
   },
   ui: {
@@ -24,23 +27,22 @@ export default defineAppConfig({
     }
   },
   footer: {
-    credits: `Con Nuxt UI • © ${new Date().getFullYear()}`,
+    credits: `© ${new Date().getFullYear()} Christian Manuel López Camacho • RUC 0931048003001 • Ecuador`,
     colorMode: false,
     links: [{
-      'icon': 'i-simple-icons-discord',
-      'to': 'https://discord.com/users/736446207446089748',
+      'icon': 'i-simple-icons-github',
+      'to': 'https://github.com/clopezpro',
       'target': '_blank',
-      'aria-label': 'Christian Lopez en Discord'
+      'aria-label': 'Christian López en GitHub'
     }, {
       'icon': 'i-simple-icons-x',
       'to': 'https://x.com/dev_clopez',
       'target': '_blank',
-      'aria-label': 'Christian Lopez en X'
+      'aria-label': 'Christian López en X'
     }, {
-      'icon': 'i-simple-icons-github',
-      'to': 'https://github.com/clopezpro',
-      'target': '_blank',
-      'aria-label': 'Christian Lopez en GitHub'
+      'icon': 'i-lucide-mail',
+      'to': 'mailto:clopezpro@outlook.com?subject=Consulta%20desde%20clopezpro.com',
+      'aria-label': 'Enviar correo a Christian López'
     }]
   }
 })
