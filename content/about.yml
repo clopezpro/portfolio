@@ -1,11 +1,11 @@
 title: Sobre mí
 description: "Más allá del código y la arquitectura de software: mi lado más humano, mi familia y mi pasión por los caballos."
 content: |
-  Soy **Christian Manuel López Camacho**. En el plano profesional, paso mis días desarrollando software. Pero este espacio no es para hablar de especificaciones técnicas ni de despliegues ni de que VUE es el mejor que React; es para compartir quién soy cuando apago el monitor y me desconecto del ruido digital.
+  Soy **Christian Manuel López Camacho**. En el plano profesional, paso mis días desarrollando software. Pero este espacio no es para hablar de especificaciones técnicas ni de despliegues ni de que Vue sea mejor que React; es para compartir quién soy cuando apago el monitor y me desconecto del ruido digital.
 
   ### Mi pasión por los caballos y el campo
 
-  Si hay un lugar donde realmente encuentro paz y claridad, es en el campo junto a mis caballos, tengo una Yegua y un Potro. Para mí, los caballos nunca han sido un simple pasatiempo; son una verdadera pasión y una escuela de vida.
+  Si hay un lugar donde realmente encuentro paz y claridad, es en el campo junto a mis caballos; tengo una yegua y un potro. Para mí, los caballos nunca han sido un simple pasatiempo: son una verdadera pasión y una escuela de vida.
 
   Tratar con estos animales exige respeto y paciencia. A un animal noble no se le puede engañar ni apresurar; percibe tu estado de ánimo de inmediato y te obliga a estar en calma, con los pies en la tierra. Montar, cuidarlos y convivir con ellos es mi mejor terapia: me devuelve el enfoque, me enseña a mantener la cabeza fría bajo cualquier circunstancia y me recuerda el valor del trabajo constante y silencioso.
 
@@ -19,14 +19,14 @@ content: |
 
   En el camino también he tenido la fortuna de coincidir con equipos, empresas y colegas que se han convertido en grandes aliados y amigos. Para mí, las relaciones humanas honestas siempre estarán por encima de cualquier línea de código.
 
-  ¡Gracias por darte el tiempo de conocer esta faceta mía! Si deseas hablar de proyectos, tecnología o simplemente compartir una buena charla, eres bienvenido a revisar mis [proyectos](/projects) o [ponerte en contacto](/#contact).
+  ¡Gracias por darte el tiempo de conocer esta faceta mía! Si deseas hablar de proyectos, tecnología o simplemente compartir una buena charla, eres bienvenido a revisar mis [proyectos](/projects) o [ponerte en contacto](/#contacto).
 images:
   - src: https://res.cloudinary.com/facturador/image/upload/v1780702532/profolio/christian-lopez-caballos.png
     alt: Con mis caballos
   - src: https://res.cloudinary.com/facturador/image/upload/v1780702812/profolio/christian-y-abigail-lopez.jpg
-    alt: Con Abigail Lopez Moran
+    alt: Con Abigail López Morán
   - src: https://res.cloudinary.com/facturador/image/upload/v1780703226/profolio/ayp_utrj4z.png
-    alt: Intertubep S.A
+    alt: Intertubep S.A.
   - src: https://res.cloudinary.com/facturador/image/upload/v1780703651/profolio/en_codplus_ziueup.png
     alt: Con mi equipo de CodePlus
   - src: https://res.cloudinary.com/facturador/image/upload/v1780703749/profolio/en_grupo_meraki_mtihef.jpg

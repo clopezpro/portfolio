@@ -1,6 +1,6 @@
 title: Facturador
-description: Sistema de facturación electrónica y de contabilidad con firmado electronica e integración al SRI, gestión de clientes, inventario, cuentas por cobrar y reportes. Desarrollado con Nuxt.js, Typescript y MongoDB, multiempresa y multisucursal.
-image: https://res.cloudinary.com/facturador/image/upload/v1781022926/profolio/facturador-plus-light.webp
+description: Sistema contable y de facturación electrónica de autoría propia con firma XAdES-BES e integración directa al SRI, gestión de clientes, inventario, punto de venta (POS), cuentas por cobrar y reportes. Desarrollado con Nuxt, TypeScript y MongoDB, multiempresa y multisucursal.
+image: /facturador/pos-express.webp
 url: "https://facturador.clopezpro.com"
-tags: ["Facturador", "Electrónico", "Contabilidad","ERP","Sistema Contable"]
+tags: ["Facturador", "SRI Ecuador", "Contabilidad", "POS", "Licencia Mensual/Anual"]
 date: "2024"

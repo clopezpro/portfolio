@@ -1,6 +1,13 @@
-title: 🚀 Soluciones Web Innovadoras | Experiencia en Desarrollo Fullstack
-description: Desarrollo soluciones digitales modernas, eficientes, escalables y 100% funcionales.
+title: "Sistemas y Proyectos en Producción"
+description: "Sistemas contables, herramientas de facturación electrónica integradas al SRI y soluciones web a medida desarrolladas en Ecuador."
 links:
-  - label: "Contáctame"
+  - label: "Cotizar un proyecto"
+    to: "/#contacto"
+    icon: "i-lucide-send"
+    color: "primary"
+    variant: "solid"
+  - label: "Enviar correo"
+    to: "mailto:clopezpro@outlook.com?subject=Consulta%20sobre%20proyectos"
+    icon: "i-lucide-mail"
     color: "neutral"
-  - label: "Envíame un correo"
+    variant: "subtle"

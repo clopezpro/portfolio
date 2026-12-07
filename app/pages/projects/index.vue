@@ -26,11 +26,29 @@ useSeoMeta({
   ogDescription: description
 })
 
+useHead({
+  link: [
+    {
+      rel: 'canonical',
+      href: 'https://clopezpro.com/projects'
+    }
+  ]
+})
+
 defineOgImage('Portfolio', { title, description })
+
+const breadcrumbs = [
+  { label: 'Inicio', to: '/' },
+  { label: 'Proyectos', to: '/projects' }
+]
 </script>
 
 <template>
   <UPage v-if="page">
+    <div class="pt-6 sm:pt-8">
+      <AppBreadcrumbs :items="breadcrumbs" />
+    </div>
+
     <UPageHero
       :title="page.title"
       :description="page.description"
@@ -44,16 +62,25 @@ defineOgImage('Portfolio', { title, description })
       <template #links>
         <div
           v-if="page.links"
-          class="flex items-center gap-2"
+          class="flex flex-wrap items-center gap-2.5"
         >
           <UButton
-            :label="page.links[0]?.label"
-            :to="global.meetingLink"
+            v-if="page.links[0]"
             v-bind="page.links[0]"
+            :to="page.links[0].to || '/#contacto'"
           />
           <UButton
-            :to="`mailto:${global.email}`"
+            v-if="page.links[1]"
             v-bind="page.links[1]"
+            :to="page.links[1].to || `mailto:${global.email}`"
+          />
+          <UButton
+            to="https://github.com/clopezpro"
+            target="_blank"
+            color="neutral"
+            variant="outline"
+            icon="i-simple-icons-github"
+            label="Ver GitHub"
           />
         </div>
       </template>
@@ -68,13 +95,12 @@ defineOgImage('Portfolio', { title, description })
         :key="project.title"
         :initial="{ opacity: 0, transform: 'translateY(10px)' }"
         :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
-        :transition="{ delay: 0.2 * index }"
+        :transition="{ delay: 0.1 * index }"
         :inViewOptions="{ once: true }"
       >
         <UPageCard
           :title="project.title"
           :description="project.description"
-          :to="project.url"
           orientation="horizontal"
           variant="naked"
           :reverse="index % 2 === 1"
@@ -89,21 +115,49 @@ defineOgImage('Portfolio', { title, description })
             </span>
           </template>
           <template #footer>
-            <ULink
-              :to="project.url"
-              class="text-sm text-primary flex items-center"
-            >
-              View Project
-              <UIcon
-                name="i-lucide-arrow-right"
-                class="size-4 text-primary transition-all opacity-0 group-hover:translate-x-1 group-hover:opacity-100"
-              />
-            </ULink>
+            <div class="flex flex-wrap items-center gap-4">
+              <ULink
+                v-if="project.url && project.url !== '#'"
+                :to="project.url"
+                target="_blank"
+                :aria-label="`Ver proyecto ${project.title}`"
+                class="text-sm text-primary flex items-center gap-1 hover:underline"
+              >
+                <span>Ver proyecto</span>
+                <UIcon
+                  name="i-lucide-arrow-right"
+                  class="size-4 text-primary transition-all group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </ULink>
+              <span
+                v-else
+                class="text-xs text-muted"
+              >
+                Sistema privado en producción
+              </span>
+
+              <ULink
+                v-if="project.repoUrl"
+                :to="project.repoUrl"
+                target="_blank"
+                :aria-label="`Código de ${project.title} en GitHub`"
+                class="text-sm text-muted hover:text-highlighted flex items-center gap-1.5"
+              >
+                <UIcon
+                  name="i-simple-icons-github"
+                  class="size-4"
+                  aria-hidden="true"
+                />
+                <span>Código en GitHub</span>
+              </ULink>
+            </div>
           </template>
           <img
             :src="project.image"
-            :alt="project.title"
+            :alt="`Captura del sistema ${project.title}`"
             class="object-cover w-full h-48 rounded-lg"
+            loading="lazy"
           >
         </UPageCard>
       </Motion>

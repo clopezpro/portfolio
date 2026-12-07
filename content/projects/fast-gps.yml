@@ -1,6 +1,6 @@
 title: Plataforma privada de Rastreo satelital
-description: Es mi plataforma privada con fines personales, uso dispositivos de rastreo GPS (Coban, Meitrack, entre otros), permite visualizar la ubicación en tiempo real de los dispositivos, vía web o telegram.
+description: Plataforma privada desarrollada con Node.js y Telegram para visualizar en tiempo real la ubicación y alertas de dispositivos GPS vehiculares desde la web.
 image: https://res.cloudinary.com/facturador/image/upload/v1781036584/profolio/fast-gps_puz0hx.webp
 url: "https://fastgps.clopezpro.com/login"
-tags: ["GPS", "Rastreo de vehiculos", "Plataforma privada"]
+tags: ["GPS", "Rastreo de vehículos", "Node.js & Telegram"]
 date: "2022"

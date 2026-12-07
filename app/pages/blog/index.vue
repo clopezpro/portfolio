@@ -30,11 +30,29 @@ useSeoMeta({
   ogDescription: description
 })
 
+useHead({
+  link: [
+    {
+      rel: 'canonical',
+      href: 'https://clopezpro.com/blog'
+    }
+  ]
+})
+
 defineOgImage('Portfolio', { title, description })
+
+const breadcrumbs = [
+  { label: 'Inicio', to: '/' },
+  { label: 'Blog', to: '/blog' }
+]
 </script>
 
 <template>
   <UPage v-if="page">
+    <div class="pt-6 sm:pt-8">
+      <AppBreadcrumbs :items="breadcrumbs" />
+    </div>
+
     <UPageHero
       :title="page.title"
       :description="page.description"

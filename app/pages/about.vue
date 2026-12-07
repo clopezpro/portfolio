@@ -22,11 +22,29 @@ useSeoMeta({
   ogDescription: description
 })
 
+useHead({
+  link: [
+    {
+      rel: 'canonical',
+      href: 'https://clopezpro.com/about'
+    }
+  ]
+})
+
 defineOgImage('Portfolio', { title, description })
+
+const breadcrumbs = [
+  { label: 'Inicio', to: '/' },
+  { label: 'Sobre mí', to: '/about' }
+]
 </script>
 
 <template>
   <UPage v-if="page">
+    <div class="pt-6 sm:pt-8">
+      <AppBreadcrumbs :items="breadcrumbs" />
+    </div>
+
     <UPageHero
       :title="page.title"
       :description="page.description"
@@ -53,6 +71,53 @@ defineOgImage('Portfolio', { title, description })
       <div class="max-w-3xl space-y-6 text-base text-muted leading-relaxed">
         <MDC :value="page.content" />
       </div>
+
+      <div class="mt-8 rounded-xl border border-default bg-elevated/40 p-5 sm:p-6 max-w-3xl space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-base sm:text-lg font-semibold text-highlighted">
+            Respaldo profesional y servicios en Ecuador
+          </h2>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Opero formalmente como <strong class="text-highlighted">{{ global.legalName }}</strong> (RUC <strong class="text-highlighted">{{ global.ruc }}</strong>): proveedor autorizado de firmas electrónicas en Ecuador (ARCOTEL), autor y distribuidor del sistema contable Facturador (Res. SRI {{ global.sriResolution }}) y desarrollador de sistemas freelance.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <UButton
+            to="/firma-electronica-ecuador"
+            color="neutral"
+            variant="subtle"
+            size="sm"
+            icon="i-lucide-signature"
+            label="Firmas Electrónicas"
+          />
+          <UButton
+            to="/facturador"
+            color="neutral"
+            variant="subtle"
+            size="sm"
+            icon="i-lucide-receipt"
+            label="Sistema Facturador"
+          />
+          <UButton
+            to="/desarrollo-freelance"
+            color="neutral"
+            variant="subtle"
+            size="sm"
+            icon="i-lucide-code-2"
+            label="Desarrollo Freelance"
+          />
+          <UButton
+            to="/#contacto"
+            color="primary"
+            variant="soft"
+            size="sm"
+            icon="i-lucide-send"
+            label="Enviar consulta"
+          />
+        </div>
+      </div>
+
       <div class="py-8">
         <div class="flex flex-row justify-center items-center py-4 -space-x-6 sm:-space-x-8 overflow-x-auto max-w-full px-4">
           <PolaroidItem

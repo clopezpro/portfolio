@@ -1,6 +1,6 @@
 title: ERP OSARA
-description: Sistema web, con PHP para la gestión de nomina, contabilidad, compra e importaciones para la empresa Intertubep S.A
+description: Sistema web desarrollado en PHP para la gestión de nómina, contabilidad, compras e importaciones de la empresa Intertubep S.A.
 image: https://res.cloudinary.com/facturador/image/upload/v1781028973/profolio/osara_web.webp
 url: "https://www.intertubep.com.ec"
-tags: ["ERP", "Contabilidad", "Compra", "Importación", "Desarrollo Web"]
+tags: ["ERP", "Contabilidad", "Nómina", "Importación", "PHP"]
 date: "2018"

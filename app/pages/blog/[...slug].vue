@@ -1,10 +1,13 @@
 <script setup lang="ts">
 const route = useRoute()
+const requestUrl = useRequestURL()
 
 const { data: page } = await useAsyncData(route.path, () =>
   queryCollection('blog').path(route.path).first()
 )
-if (!page.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+if (!page.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+}
 const { data: surround } = await useAsyncData(`${route.path}-surround`, () =>
   queryCollectionItemSurroundings('blog', route.path, {
     fields: ['description']
@@ -21,6 +24,15 @@ useSeoMeta({
   ogTitle: title
 })
 
+useHead({
+  link: [
+    {
+      rel: 'canonical',
+      href: `https://clopezpro.com${route.path}`
+    }
+  ]
+})
+
 if (page.value.image) {
   useSeoMeta({ ogImage: page.value.image })
 } else {
@@ -31,10 +43,16 @@ if (page.value.image) {
   })
 }
 
-const articleLink = computed(() => `${window?.location}`)
+const breadcrumbs = computed(() => [
+  { label: 'Inicio', to: '/' },
+  { label: 'Blog', to: '/blog' },
+  { label: page.value?.title || 'Artículo', to: route.path }
+])
+
+const articleLink = computed(() => requestUrl.href)
 
 const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString('en-US', {
+  return new Date(dateString).toLocaleDateString('es-EC', {
     year: 'numeric',
     month: 'short',
     day: 'numeric'
@@ -43,26 +61,31 @@ const formatDate = (dateString: string) => {
 </script>
 
 <template>
-  <UMain class="mt-20 px-2">
+  <div class="mt-20 px-2">
     <UContainer class="relative min-h-screen">
+      <AppBreadcrumbs :items="breadcrumbs" />
+
       <UPage v-if="page">
         <ULink
           to="/blog"
           class="text-sm flex items-center gap-1"
         >
-          <UIcon name="lucide:chevron-left" />
-          Blog
+          <UIcon
+            name="i-lucide-chevron-left"
+            aria-hidden="true"
+          />
+          <span>Blog</span>
         </ULink>
         <div class="flex flex-col gap-3 mt-8">
           <div class="flex text-xs text-muted items-center justify-center gap-2">
             <span v-if="page.date">
-              {{ formatDate(page.date) }}
+              {{ formatDate(String(page.date)) }}
             </span>
             <span v-if="page.date && page.minRead">
               -
             </span>
             <span v-if="page.minRead">
-              {{ page.minRead }} MIN READ
+              {{ page.minRead }} min de lectura
             </span>
           </div>
           <NuxtImg
@@ -95,16 +118,17 @@ const formatDate = (dateString: string) => {
 
           <div class="flex items-center justify-end gap-2 text-sm text-muted">
             <UButton
+              type="button"
               size="sm"
               variant="link"
               color="neutral"
-              label="Copy link"
-              @click="copyToClipboard(articleLink, 'Article link copied to clipboard')"
+              label="Copiar enlace"
+              @click="copyToClipboard(articleLink, 'Enlace copiado al portapapeles')"
             />
           </div>
           <UContentSurround :surround />
         </UPageBody>
       </UPage>
     </UContainer>
-  </UMain>
+  </div>
 </template>

@@ -1,6 +1,7 @@
 title: Lector online de comprobantes electrónicos de Ecuador
-description: Herramienta web, que permite la lectura de comprobantes electrónicos ecuatorianos, puede leer desde un archivo XML o desde la clave de acceso consultando los web services del SRI.
+description: Herramienta web y librería open source en GitHub (@sri-xml-viewer/vue y @sri-xml-viewer/react) para leer, validar e imprimir comprobantes electrónicos ecuatorianos desde XML o clave de acceso ante el SRI.
 image: "https://sxv.clopezpro.com/og-image.jpg"
 url: "https://sxv.clopezpro.com"
-tags: ["Web app", "Comprobantes electrónicos", "SRI"]
+repoUrl: "https://github.com/clopezpro/sri-xml-viewer"
+tags: ["Open Source", "Comprobantes electrónicos", "SRI", "Vue 3 & React"]
 date: "2022-11"

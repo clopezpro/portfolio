@@ -56,7 +56,7 @@ defineProps<{
             fill="#00DC82"
           />
         </svg>
-        <span class="text-xl font-medium text-white">Dev Christian López</span>
+        <span class="text-xl font-medium text-white">Christian López • RUC 0931048003001</span>
         <div class="h-px flex-1 bg-neutral-800" />
         <span class="text-xl text-neutral-400">clopezpro.com</span>
       </div>
