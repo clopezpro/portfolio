@@ -2,7 +2,7 @@ import type { ContactFormData, ContactServiceId, ContactValidationError } from '
 
 export const CONTACT_SERVICE_LABELS: Record<ContactServiceId, string> = {
   firma: 'Firma Electrónica (Persona Natural / Compañía)',
-  facturador: 'Licencia Facturador (Mensual / Anual)',
+  facturador: 'Licencia Facturador ERP (Mensual / Anual)',
   freelance: 'Desarrollo Freelance / A medida',
   otro: 'Consulta general'
 }

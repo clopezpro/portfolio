@@ -169,7 +169,7 @@ export default defineContentConfig({
           serviceOptions: z.array(z.object({
             value: createServiceEnum(),
             label: z.string(),
-            description: z.string()
+            description: z.string().optional()
           })).optional(),
           links: z.array(createButtonSchema()).optional()
         }).optional()
