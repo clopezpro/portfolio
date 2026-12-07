@@ -35,13 +35,13 @@ const catalogPreview = computed(() =>
         src: '/facturador/catalogo-dark.webp',
         width: 1024,
         height: 504,
-        alt: 'Catálogo de productos de Facturador en modo oscuro con variantes por talla y existencias en tiempo real'
+        alt: 'Catálogo de productos de Facturador ERP en modo oscuro con variantes por talla y existencias en tiempo real'
       }
     : {
         src: '/facturador/catalogo-light.webp',
         width: 1024,
         height: 525,
-        alt: 'Catálogo de productos de Facturador en modo claro con búsqueda instantánea, filtros y combos'
+        alt: 'Catálogo de productos de Facturador ERP en modo claro con búsqueda instantánea, filtros y combos'
       }
 )
 
@@ -126,7 +126,7 @@ const currentCaption = computed(() => viewCaptions[activeTab.value])
         >
           <img
             src="/facturador/pos-express.webp"
-            alt="Pantalla Factura Express POS del sistema contable Facturador con lector de código de barras, detalle de productos y totales"
+            alt="Pantalla Factura Express POS del sistema contable Facturador ERP con lector de código de barras, detalle de productos y totales"
             fetchpriority="high"
             width="1024"
             height="492"
@@ -162,7 +162,7 @@ const currentCaption = computed(() => viewCaptions[activeTab.value])
         >
           <img
             src="/facturador/temas-sucursal.webp"
-            alt="Personalización visual de 17 colores primarios y neutros por sucursal en Facturador"
+            alt="Personalización visual de 17 colores primarios y neutros por sucursal en Facturador ERP"
             loading="lazy"
             width="1024"
             height="486"

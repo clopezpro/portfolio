@@ -3,8 +3,8 @@ const appConfig = useAppConfig()
 const globalConfig = computed(() => appConfig.global)
 const { goToContact } = useContactIntent()
 
-const title = 'Sistema Contable Facturador SRI Ecuador | Licencias Mensuales y Anuales'
-const description = 'Autor y distribuidor directo del sistema contable y de facturación electrónica Facturador en Ecuador (RUC 0931048003001, Res. SRI No. NAC-DGERCGC26-00000027). Licencias mensuales y anuales con POS, inventario y firma XAdES-BES.'
+const title = 'Facturador ERP | Sistema Contable SRI Ecuador — Único Distribuidor Oficial'
+const description = 'Christian Manuel López Camacho (RUC 0931048003001), autor y único distribuidor oficial de Facturador ERP en Ecuador (Res. SRI No. NAC-DGERCGC26-00000027). Licencias mensuales y anuales con plan de contingencia offline mediante app de escritorio.'
 
 useSeoMeta({
   title,
@@ -15,14 +15,14 @@ useSeoMeta({
 })
 
 defineOgImage('Portfolio', {
-  headline: 'Sistema Contable Facturador',
-  title: 'Autor y Distribuidor SRI — RUC 0931048003001',
+  headline: 'Facturador ERP — SRI Ecuador',
+  title: 'Autor y Único Distribuidor Oficial — RUC 0931048003001',
   description
 })
 
 const breadcrumbs = [
   { label: 'Inicio', to: '/' },
-  { label: 'Sistema Contable Facturador', to: '/facturador' }
+  { label: 'Facturador ERP', to: '/facturador' }
 ]
 
 const licensePlans = [
@@ -33,9 +33,9 @@ const licensePlans = [
     description: 'Ideal para emprendedores, profesionales y comercios que buscan iniciar facturación electrónica y control de ventas sin contratos largos.',
     features: [
       'Facturación electrónica directa ante el SRI (ambiente producción)',
-      'Firma electrónica XAdES-BES en facturas, notas de crédito y retenciones',
+      'Firma electrónica XAdES-BES con certificado .p12 y clave cifrados (sin exposición)',
       'Punto de venta (POS) compatible con impresoras térmicas 58/80 mm',
-      'Soporte técnico directo y actualizaciones normativas incluidas'
+      'Incluye acceso al plan de contingencia offline y soporte directo'
     ]
   },
   {
@@ -46,9 +46,33 @@ const licensePlans = [
     features: [
       'Control de inventario, compras, cuentas por cobrar y reportes',
       'Soporte multiempresa y multisucursal según tu esquema comercial',
-      'Lectura de comprobantes XML y conciliación ágil para contabilidad',
+      'App de escritorio de contingencia con sincronización automática al volver internet',
       'Acompañamiento directo en configuración y operación bajo LOPDP'
     ]
+  }
+]
+
+const contingencySteps = [
+  {
+    step: '1',
+    title: 'Operación Web en Tiempo Real',
+    badge: 'Internet indispensable',
+    icon: 'i-lucide-cloud-check',
+    description: 'Al ser un sistema web en la nube, el servicio de internet es indispensable para emitir, validar y autorizar tus comprobantes electrónicos al instante.'
+  },
+  {
+    step: '2',
+    title: 'Contingencia Offline en Escritorio',
+    badge: 'Si falla el internet',
+    icon: 'i-lucide-monitor-down',
+    description: 'Si algún día falla tu proveedor de internet, usas la aplicación de escritorio de contingencia de Facturador ERP para seguir facturando tus productos sin detener la caja.'
+  },
+  {
+    step: '3',
+    title: 'Sincronización Automática',
+    badge: 'Al volver la conexión',
+    icon: 'i-lucide-refresh-cw',
+    description: 'Apenas el servicio web de Facturador ERP vuelve a estar disponible por el retorno del internet, la aplicación sincroniza automáticamente todas las ventas registradas.'
   }
 ]
 
@@ -64,39 +88,29 @@ const capabilities = [
     icon: 'i-lucide-store'
   },
   {
-    title: 'Código propio y evolución continua',
-    description: 'Desarrollado con Nuxt, TypeScript y MongoDB directamente por su autor, sin depender de terceros para resolver incidencias o mejoras.',
-    icon: 'i-lucide-file-code'
+    title: 'Certificado .p12 y Clave Cifrados',
+    description: 'El archivo .p12 y la clave utilizada para firmar los comprobantes XML se almacenan cifrados, nunca están expuestos y la clave privada de cifrado rota periódicamente.',
+    icon: 'i-lucide-lock-keyhole'
   },
   {
     title: 'Encargado LOPDP y auditoría',
-    description: 'Diseño orientado a la trazabilidad de acciones y protección de datos personales en Ecuador.',
+    description: 'Código propio en Nuxt, TypeScript y MongoDB con trazabilidad de acciones y protección de datos personales en Ecuador.',
     icon: 'i-lucide-shield-check'
-  }
-]
-
-const steps = [
-  {
-    step: '1',
-    title: 'Cuéntame cómo factura tu negocio',
-    description: 'Indica tu RUC, si necesitas caja rápida POS, inventario o múltiples sucursales.'
-  },
-  {
-    step: '2',
-    title: 'Revisamos demo y licencia mensual o anual',
-    description: 'Validamos el sistema en facturador.clopezpro.com y definimos el plan bajo cotización directa.'
-  },
-  {
-    step: '3',
-    title: 'Configuración y emisión el mismo día',
-    description: 'Cargamos tu firma electrónica .p12 y dejas tus puntos de emisión listos para facturar al SRI.'
   }
 ]
 
 const faqItems = [
   {
-    label: '¿Quién desarrolla y distribuye el sistema Facturador?',
-    content: 'Soy Christian Manuel López Camacho (RUC 0931048003001), autor y distribuidor directo del sistema contable Facturador bajo la actividad J62021002 y la Resolución SRI No. NAC-DGERCGC26-00000027.'
+    label: '¿Quién desarrolla y distribuye oficialmente Facturador ERP?',
+    content: 'Soy Christian Manuel López Camacho (RUC 0931048003001), autor y único distribuidor oficial de Facturador ERP bajo la actividad J62021002 y la Resolución SRI No. NAC-DGERCGC26-00000027. No trabajo con revendedores ni terceros: si alguien más te ofrece licencias de este sistema fuera de clopezpro.com o clopezpro@outlook.com, es una estafa.'
+  },
+  {
+    label: '¿Qué pasa si se cae el internet en mi negocio?',
+    content: 'Al ser un sistema web, internet es indispensable para operar en línea. Sin embargo, si algún día falla tu conexión, Facturador ERP incluye una aplicación de escritorio que funciona como plan de contingencia para seguir facturando tus productos. Apenas vuelve el internet y el servicio web queda disponible, la aplicación se sincroniza automáticamente.'
+  },
+  {
+    label: '¿Cómo se protegen mi certificado .p12 y su clave en Facturador ERP?',
+    content: 'Tanto el certificado .p12 como la clave utilizada para firmar los comprobantes XML se almacenan cifrados y nunca están expuestos. Además, la clave privada de cifrado del sistema rota periódicamente para reforzar la protección de tus credenciales.'
   },
   {
     label: '¿Las licencias son mensuales o anuales?',
@@ -108,7 +122,7 @@ const faqItems = [
   },
   {
     label: '¿También puedo obtener mi firma electrónica si todavía no la tengo?',
-    content: 'Sí. Como proveedor autorizado de firmas electrónicas acreditadas por ARCOTEL, podemos emitir tu firma electrónica .p12 al instante y dejarla configurada en Facturador.'
+    content: 'Sí. Como proveedor autorizado de firmas electrónicas acreditadas por ARCOTEL, podemos emitir tu firma electrónica .p12 al instante y dejarla configurada en Facturador ERP.'
   }
 ]
 
@@ -137,9 +151,9 @@ useHead({
           {
             '@type': 'SoftwareApplication',
             '@id': 'https://facturador.clopezpro.com/#software',
-            'name': 'Facturador',
+            'name': 'Facturador ERP',
             'applicationCategory': 'BusinessApplication',
-            'operatingSystem': 'Web',
+            'operatingSystem': 'Web, Windows (App de Escritorio de Contingencia)',
             'url': 'https://facturador.clopezpro.com',
             'author': {
               '@id': 'https://clopezpro.com/#person'
@@ -150,7 +164,7 @@ useHead({
               'seller': {
                 '@id': 'https://clopezpro.com/#service'
               },
-              'description': 'Licencias mensuales y anuales del sistema contable y de facturación electrónica Facturador en Ecuador.'
+              'description': 'Licencias mensuales y anuales de Facturador ERP en Ecuador con distribución oficial exclusiva (RUC 0931048003001) y plan de contingencia offline con sincronización automática.'
             }
           },
           {
@@ -178,10 +192,10 @@ useHead({
     </div>
 
     <UPageHero
-      title="Sistema Contable y de Facturación Electrónica Facturador"
-      description="Autor y distribuidor directo bajo el RUC 0931048003001 y Resolución SRI No. NAC-DGERCGC26-00000027. Licencias mensuales y anuales con firma XAdES-BES, inventario y punto de venta (POS)."
+      title="Facturador ERP — Sistema Contable y de Facturación Electrónica"
+      description="Autor y único distribuidor oficial bajo el RUC 0931048003001 y Resolución SRI No. NAC-DGERCGC26-00000027. Licencias mensuales y anuales con firma XAdES-BES, inventario, POS y plan de contingencia offline."
       :ui="{
-        container: 'pt-2 pb-10 sm:pb-14',
+        container: 'pt-2 pb-10 sm:pb-12',
         title: 'text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-highlighted max-w-4xl mx-auto text-center',
         description: 'mt-4 text-base sm:text-lg text-muted max-w-2xl mx-auto text-center leading-relaxed'
       }"
@@ -192,7 +206,7 @@ useHead({
           variant="soft"
           size="lg"
           icon="i-lucide-badge-check"
-          :label="`Autor y Distribuidor Directo • ${globalConfig.sriResolution}`"
+          :label="`Autor y Único Distribuidor Oficial • ${globalConfig.sriResolution}`"
         />
       </template>
 
@@ -215,7 +229,7 @@ useHead({
               variant="subtle"
               size="lg"
               icon="i-lucide-external-link"
-              label="Probar Demo de Facturador"
+              label="Probar Demo de Facturador ERP"
             />
             <UButton
               to="https://github.com/clopezpro"
@@ -247,6 +261,13 @@ useHead({
               size="md"
               label="Licencia Mensual o Anual"
             />
+            <UBadge
+              color="primary"
+              variant="soft"
+              size="md"
+              icon="i-lucide-laptop"
+              label="Plan de Contingencia Offline"
+            />
           </div>
 
           <FacturadorShowcase />
@@ -255,8 +276,27 @@ useHead({
     </UPageHero>
 
     <UPageSection
+      :ui="{
+        container: 'py-2 sm:py-4'
+      }"
+    >
+      <UAlert
+        color="warning"
+        variant="subtle"
+        icon="i-lucide-shield-alert"
+        title="Aviso Oficial: Único Distribuidor Autorizado de Facturador ERP"
+      >
+        <template #description>
+          <p class="text-sm leading-relaxed">
+            <strong class="text-highlighted">{{ globalConfig.legalName }} (RUC {{ globalConfig.ruc }})</strong> es el autor y <strong class="text-highlighted">único distribuidor oficial</strong> de las licencias de <strong class="text-highlighted">Facturador ERP</strong>. No existen revendedores, sucursales externas ni intermediarios autorizados: <strong class="text-highlighted">si otra persona o cuenta te ofrece licencias de Facturador ERP fuera de clopezpro.com o {{ globalConfig.email }}, es una estafa</strong>.
+          </p>
+        </template>
+      </UAlert>
+    </UPageSection>
+
+    <UPageSection
       title="Modalidades de Licenciamiento"
-      description="Elige entre licencia mensual o anual bajo cotización directa con el desarrollador, sin intermediarios."
+      description="Elige entre licencia mensual o anual contratando directamente con el autor y único distribuidor oficial."
       :ui="{
         container: 'py-8 sm:py-12',
         title: 'text-2xl sm:text-3xl font-semibold text-highlighted text-center',
@@ -340,6 +380,76 @@ useHead({
     </UPageSection>
 
     <UPageSection
+      id="contingencia"
+      title="Plan de Contingencia: nunca dejes de facturar si falla el internet"
+      description="Al ser Facturador ERP un sistema web, el servicio de internet es indispensable para operar y autorizar comprobantes en línea. Como cualquier proveedor de internet puede presentar cortes eventuales, el sistema incorpora una aplicación de escritorio de contingencia para facturar tus productos sin interrupciones y sincronizarlos automáticamente cuando regrese la conexión."
+      :ui="{
+        container: 'py-8 sm:py-12',
+        title: 'text-2xl sm:text-3xl font-semibold text-highlighted text-center max-w-3xl mx-auto',
+        description: 'text-muted text-center max-w-3xl mx-auto mt-3 text-sm sm:text-base leading-relaxed'
+      }"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <Motion
+          v-for="(item, idx) in contingencySteps"
+          :key="item.step"
+          :initial="{ opacity: 0, transform: 'translateY(16px)' }"
+          :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
+          :transition="{ duration: 0.4, delay: 0.08 * idx, ease: 'easeOut' }"
+          :inViewOptions="{ once: true }"
+          class="flex"
+        >
+          <UPageCard
+            as="article"
+            variant="subtle"
+            spotlight
+            spotlightColor="primary"
+            class="w-full"
+            :ui="{
+              header: 'w-full mb-2',
+              wrapper: 'w-full'
+            }"
+          >
+            <template #header>
+              <div class="flex items-center justify-between gap-2 w-full">
+                <div class="flex items-center gap-2.5">
+                  <div class="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <UIcon
+                      :name="item.icon"
+                      class="size-5"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <span class="text-xs font-semibold uppercase tracking-wide text-muted">
+                    Paso {{ item.step }}
+                  </span>
+                </div>
+                <UBadge
+                  color="primary"
+                  variant="soft"
+                  size="sm"
+                  :label="item.badge"
+                />
+              </div>
+            </template>
+
+            <template #title>
+              <h3 class="text-base font-semibold text-highlighted">
+                {{ item.title }}
+              </h3>
+            </template>
+
+            <template #description>
+              <p class="text-sm text-muted leading-relaxed">
+                {{ item.description }}
+              </p>
+            </template>
+          </UPageCard>
+        </Motion>
+      </div>
+    </UPageSection>
+
+    <UPageSection
       title="Capacidades Técnicas y Operativas"
       description="Construido para operar todos los días en comercios, farmacias, restaurantes y empresas en Ecuador."
       :ui="{
@@ -392,39 +502,16 @@ useHead({
     </UPageSection>
 
     <UPageSection
-      title="Activación en 3 pasos"
+      id="activacion"
+      title="Activación en 4 pasos"
+      description="Haz clic en cada etapa para recorrer el flujo completo: desde el perfil de tu negocio hasta el acompañamiento inmediato."
       :ui="{
         container: 'py-8 sm:py-12',
-        title: 'text-2xl sm:text-3xl font-semibold text-highlighted text-center'
+        title: 'text-2xl sm:text-3xl font-semibold text-highlighted text-center',
+        description: 'text-muted text-center max-w-2xl mx-auto mt-2 text-sm sm:text-base'
       }"
     >
-      <ol class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <li
-          v-for="(item, idx) in steps"
-          :key="item.step"
-          class="flex"
-        >
-          <Motion
-            :initial="{ opacity: 0, transform: 'translateY(16px)' }"
-            :whileInView="{ opacity: 1, transform: 'translateY(0)' }"
-            :transition="{ duration: 0.4, delay: 0.08 * idx, ease: 'easeOut' }"
-            :inViewOptions="{ once: true }"
-            class="w-full rounded-xl border border-default/60 bg-elevated/30 p-5 flex items-start gap-3"
-          >
-            <span class="size-7 rounded-full bg-primary/15 text-primary font-bold text-sm flex items-center justify-center shrink-0">
-              {{ item.step }}
-            </span>
-            <div class="space-y-1">
-              <h3 class="text-sm font-semibold text-highlighted">
-                {{ item.title }}
-              </h3>
-              <p class="text-xs sm:text-sm text-muted leading-relaxed">
-                {{ item.description }}
-              </p>
-            </div>
-          </Motion>
-        </li>
-      </ol>
+      <FacturadorActivationFlow />
 
       <Motion
         :initial="{ opacity: 0, transform: 'translateY(14px)' }"
@@ -463,7 +550,7 @@ useHead({
     </UPageSection>
 
     <UPageSection
-      title="Preguntas Frecuentes sobre Facturador"
+      title="Preguntas Frecuentes sobre Facturador ERP"
       :ui="{
         container: 'py-8 sm:py-12 gap-6',
         title: 'text-2xl sm:text-3xl font-semibold text-highlighted text-center'
